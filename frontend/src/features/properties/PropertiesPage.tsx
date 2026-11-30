@@ -1,47 +1,48 @@
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useForm } from 'react-hook-form'
-import { Link, Navigate } from 'react-router'
-import { z } from 'zod'
-import { useAuth } from '../auth/useAuth'
-import { ApiError } from '../../shared/apiClient'
-import { propertyApi, type Property } from './propertyApi'
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useForm } from "react-hook-form";
+import { Link, Navigate } from "react-router";
+import { z } from "zod";
+import { useAuth } from "../auth/useAuth";
+import { ApiError } from "../../shared/apiClient";
+import { propertyApi, type Property } from "./propertyApi";
+import { ManagePropertyActions } from "./ManagePropertyActions";
 
 const schema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, 'Namn måste anges')
-    .max(100, 'Högst 100 tecken'),
+    .min(1, "Namn måste anges")
+    .max(100, "Högst 100 tecken"),
   address: z
     .string()
     .trim()
-    .min(1, 'Adress måste anges')
-    .max(255, 'Högst 255 tecken'),
-})
+    .min(1, "Adress måste anges")
+    .max(255, "Högst 255 tecken"),
+});
 
-type FormValues = z.infer<typeof schema>
+type FormValues = z.infer<typeof schema>;
 
 const inputClass =
-  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700/20'
+  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700/20";
 
 export function PropertiesPage() {
-  const { user } = useAuth()
-  if (!user || user.role !== 'MANAGER') {
-    return <Navigate to="/tickets" replace />
+  const { user } = useAuth();
+  if (!user || user.role !== "MANAGER") {
+    return <Navigate to="/tickets" replace />;
   }
-  return <PropertiesContent userId={user.id} />
+  return <PropertiesContent userId={user.id} />;
 }
 
 function PropertiesContent({ userId }: { userId: number }) {
-  const queryClient = useQueryClient()
-  const queryKey = ['properties', userId]
+  const queryClient = useQueryClient();
+  const queryKey = ["properties", userId];
 
   const properties = useQuery({
     queryKey,
     queryFn: propertyApi.list,
     retry: false,
-  })
+  });
 
   const {
     register,
@@ -50,8 +51,8 @@ function PropertiesContent({ userId }: { userId: number }) {
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { name: '', address: '' },
-  })
+    defaultValues: { name: "", address: "" },
+  });
 
   const createProperty = useMutation({
     mutationFn: propertyApi.create,
@@ -59,24 +60,24 @@ function PropertiesContent({ userId }: { userId: number }) {
       queryClient.setQueryData<Property[]>(queryKey, (old = []) => [
         created,
         ...old,
-      ])
-      reset()
-      void queryClient.invalidateQueries({ queryKey })
+      ]);
+      reset();
+      void queryClient.invalidateQueries({ queryKey });
     },
-  })
+  });
 
   const onSubmit = (values: FormValues) => {
-    createProperty.mutate(values)
-  }
+    createProperty.mutate(values);
+  };
 
   const saveError = createProperty.error
     ? createProperty.error instanceof ApiError &&
       createProperty.error.status === 400
-      ? 'Kontrollera namn och adress.'
+      ? "Kontrollera namn och adress."
       : createProperty.error instanceof Error
         ? createProperty.error.message
-        : 'Kunde inte spara fastigheten.'
-    : null
+        : "Kunde inte spara fastigheten."
+    : null;
 
   return (
     <section className="flex flex-col gap-6">
@@ -103,10 +104,10 @@ function PropertiesContent({ userId }: { userId: number }) {
           </label>
           <input
             id="property-name"
-            {...register('name')}
+            {...register("name")}
             className={inputClass}
             aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? 'property-name-error' : undefined}
+            aria-describedby={errors.name ? "property-name-error" : undefined}
           />
           {errors.name && (
             <p
@@ -125,11 +126,11 @@ function PropertiesContent({ userId }: { userId: number }) {
           </label>
           <input
             id="property-address"
-            {...register('address')}
+            {...register("address")}
             className={inputClass}
             aria-invalid={Boolean(errors.address)}
             aria-describedby={
-              errors.address ? 'property-address-error' : undefined
+              errors.address ? "property-address-error" : undefined
             }
           />
           {errors.address && (
@@ -154,7 +155,7 @@ function PropertiesContent({ userId }: { userId: number }) {
           disabled={createProperty.isPending}
           className="self-start rounded-lg bg-blue-700 px-5 py-2 font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
         >
-          {createProperty.isPending ? 'Sparar…' : 'Spara fastighet'}
+          {createProperty.isPending ? "Sparar…" : "Spara fastighet"}
         </button>
       </form>
 
@@ -181,11 +182,12 @@ function PropertiesContent({ userId }: { userId: number }) {
                   {property.name}
                 </Link>
                 <p className="text-sm text-slate-600">{property.address}</p>
+                <ManagePropertyActions property={property} userId={userId} />
               </li>
             ))}
           </ul>
         )}
       </div>
     </section>
-  )
+  );
 }
