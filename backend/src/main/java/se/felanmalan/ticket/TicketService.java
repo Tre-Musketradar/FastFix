@@ -40,18 +40,22 @@ public class TicketService {
     }
 
     // Lägenheten tas från den inloggade hyresgästen, aldrig från requesten.
-    // Status (NEW) och prioritet (NORMAL) sätts av entiteten.
-    public Ticket createTicket(Long tenantId, CreateTicketRequest request) {
-        Apartment apartment = apartmentRepository.findByTenantId(tenantId)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.CONFLICT, "Du är inte kopplad till någon lägenhet."));
+// Status (NEW) och prioritet (NORMAL) sätts av entiteten.
+public TenantTicketResponse createTicket(Long tenantId, CreateTicketRequest request) {
+    Apartment apartment = apartmentRepository.findByTenantId(tenantId)
+            .orElseThrow(() -> new ResponseStatusException(
+                    HttpStatus.CONFLICT, "Du är inte kopplad till någon lägenhet."));
 
-        return ticketRepository.save(new Ticket(
-                apartment.getId(),
-                tenantId,
-                request.category(),
-                request.room().trim(),
-                request.description().trim(),
-                request.masterKeyAllowed()));
-    }
+    Ticket saved = ticketRepository.saveAndFlush(new Ticket(
+            apartment.getId(),
+            tenantId,
+            request.category(),
+            request.room().trim(),
+            request.description().trim(),
+            request.masterKeyAllowed()));
+
+    return TenantTicketResponse.from(saved);
+}
+
+
 }
