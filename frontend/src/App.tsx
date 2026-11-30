@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router'
 import { LoginPage } from './features/auth/LoginPage'
+import { DashboardPage } from './features/dashboard/DashboardPage'
 import { RequireAuth } from './features/auth/RequireAuth'
 import { PropertiesPage } from './features/properties/PropertiesPage'
 import { ApartmentsPage } from './features/properties/ApartmentsPage'
@@ -20,6 +21,7 @@ export default function App() {
         }
       >
         <Route path="/tickets" element={<TicketsPage />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/properties" element={<PropertiesPage />} />
         <Route path="/properties/:propertyId" element={<ApartmentsPage />} />
         <Route path="/tenants/new" element={<AddTenant />} />

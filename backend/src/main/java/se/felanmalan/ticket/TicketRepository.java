@@ -48,6 +48,24 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
             @Param("newStatus") TicketStatus newStatus
     );
 
+    // Story #25: översikten behöver ALLA statusar, också CLOSED.
+    // Filtreringen sker i databasen utifrån den inloggade förvaltarens ägarskap.
+    @Query("""
+            select new se.felanmalan.dashboard.ManagerOverviewTicket(
+                t.id, p.id, p.name, a.number,
+                t.category, t.priority, t.status, t.description,
+                technician.name, t.createdAt
+            )
+            from Ticket t
+            join Apartment a on a.id = t.apartmentId
+            join Property p on p.id = a.propertyId
+            left join User technician on technician.id = t.assignedTo
+            where p.ownerId = :managerId
+            order by t.createdAt desc, t.id desc
+            """)
+    List<se.felanmalan.dashboard.ManagerOverviewTicket> findAllForManagerOverview(
+            @Param("managerId") Long managerId);
+
     // Teknikerns ärenden: bara de som är tilldelade hen och inte är åtgärdade eller stängda.
     // Mest brådskande först (PostgreSQL sorterar enum i deklarationsordning: URGENT, HIGH,
     // NORMAL, LOW), sedan äldst först (det som väntat längst).

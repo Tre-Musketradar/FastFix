@@ -1,6 +1,7 @@
 // Låtsas-API (msw) för ärenden, samma kontrakt som TicketController. Används i testerna.
 import { http, HttpResponse } from 'msw'
 import { testUsers, tokenFor } from '../auth/authHandlers'
+import { ownsTestProperty } from '../properties/propertyHandlers'
 import type {
   ManagerOpenTicket,
   TechnicianTicket,
@@ -79,6 +80,31 @@ export const ticketHandlers = [
         managerTickets.some((ticket) => ticket.id === ticketId))
     if (!allowed) return new HttpResponse(null, { status: 404 })
     return HttpResponse.json(ticketHistories[ticketId] ?? [])
+  }),
+  // Story #25: inkluderar CLOSED. Tidigare /open används oförändrad av ärendesidan.
+  http.get('/api/dashboard/manager', ({ request }) => {
+    const manager = testUsers.find(
+      (u) =>
+        u.role === 'MANAGER' &&
+        request.headers.get('Authorization') === `Bearer ${tokenFor(u)}`,
+    )
+    if (!manager) return new HttpResponse(null, { status: 403 })
+    return HttpResponse.json(
+      managerTickets
+        .filter((ticket) => ownsTestProperty(ticket.propertyId, manager.id))
+        .map((ticket) => ({
+          id: ticket.id,
+          propertyId: ticket.propertyId,
+          propertyName: ticket.propertyName,
+          apartmentNumber: ticket.apartmentNumber,
+          category: ticket.category,
+          priority: ticket.priority,
+          status: ticket.status,
+          description: ticket.description,
+          assignedTechnicianName: ticket.assignedTechnicianName,
+          createdAt: ticket.createdAt,
+        })),
+    )
   }),
   http.get('/api/tickets/assigned', ({ request }) => {
     const technician = testUsers.find(

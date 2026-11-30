@@ -25,6 +25,9 @@ export function Layout() {
         <span className="text-lg font-bold">Felanmälan</span>
         {user?.role === 'MANAGER' && (
           <nav aria-label="Huvudmeny" className="ml-4 flex gap-1 text-sm">
+            <NavLink to="/dashboard" className={navClass}>
+              Översikt
+            </NavLink>
             <NavLink to="/tickets" className={navClass}>
               Ärenden
             </NavLink>
