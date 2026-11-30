@@ -2,8 +2,11 @@ package se.felanmalan.ticket;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
+import se.felanmalan.property.Apartment;
 import se.felanmalan.property.ApartmentRepository;
 
 @Service
@@ -34,5 +37,21 @@ public class TicketService {
         return apartmentRepository.findByTenantId(tenantId)
                 .map(apartment -> ticketRepository.findByApartmentIdOrderByCreatedAtDescIdDesc(apartment.getId()))
                 .orElse(List.of());
+    }
+
+    // Lägenheten tas från den inloggade hyresgästen, aldrig från requesten.
+    // Status (NEW) och prioritet (NORMAL) sätts av entiteten.
+    public Ticket createTicket(Long tenantId, CreateTicketRequest request) {
+        Apartment apartment = apartmentRepository.findByTenantId(tenantId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.CONFLICT, "Du är inte kopplad till någon lägenhet."));
+
+        return ticketRepository.save(new Ticket(
+                apartment.getId(),
+                tenantId,
+                request.category(),
+                request.room().trim(),
+                request.description().trim(),
+                request.masterKeyAllowed()));
     }
 }

@@ -36,4 +36,14 @@ public class TicketController {
     public List<Ticket> getMyTickets(@AuthenticationPrincipal Jwt jwt) {
         return ticketService.listMyTickets(Long.valueOf(jwt.getSubject()));
     }
+
+    @PostMapping
+    @PreAuthorize("hasRole('TENANT')")
+    @ResponseStatus(HttpStatus.CREATED)
+    public TicketResponse createTicket(
+            @AuthenticationPrincipal Jwt jwt,
+            @Valid @RequestBody CreateTicketRequest request) {
+        return ticketService.createTicket(Long.valueOf(jwt.getSubject()), request);
+    }
+
 }
