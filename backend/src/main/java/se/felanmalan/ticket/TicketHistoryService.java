@@ -2,11 +2,9 @@ package se.felanmalan.ticket;
 
 import java.util.List;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import se.felanmalan.user.Role;
 
@@ -14,33 +12,17 @@ import se.felanmalan.user.Role;
 public class TicketHistoryService {
 
     private final JdbcTemplate jdbc;
+    private final TicketAccess access;
 
-    public TicketHistoryService(JdbcTemplate jdbc) {
+    public TicketHistoryService(JdbcTemplate jdbc, TicketAccess access) {
         this.jdbc = jdbc;
+        this.access = access;
     }
 
     @Transactional(readOnly = true)
     public List<TicketHistoryEntry> historyFor(Long ticketId, Long userId, Role role) {
-        // Kontrollera åtkomsten innan historiken hämtas. Samma regler som de befintliga
-        // ärendelistorna: hyresgästens lägenhet, tilldelad tekniker eller fastighetens ägare.
-        // Returnera 404 även för andras ärenden, så att vi inte avslöjar att de finns.
-        Boolean allowed = jdbc.queryForObject("""
-                select exists (
-                    select 1
-                    from tickets t
-                    join apartments a on a.id = t.apartment_id
-                    join properties p on p.id = a.property_id
-                    where t.id = ?
-                      and ((? = 'TENANT' and a.tenant_id = ?)
-                        or (? = 'TECHNICIAN' and t.assigned_to = ?)
-                        or (? = 'MANAGER' and p.owner_id = ?))
-                )
-                """, Boolean.class,
-                ticketId, role.name(), userId, role.name(), userId, role.name(), userId);
-
-        if (!Boolean.TRUE.equals(allowed)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Ärendet hittades inte");
-        }
+        // Samma regler som de befintliga ärendelistorna (TicketAccess).
+        access.requireVisible(ticketId, userId, role);
 
         // status_history används redan av tilldelning, statusändring och stängning.
         // Ordna efter tid och därefter ID om två ändringar har samma tidsstämpel.
