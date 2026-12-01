@@ -160,11 +160,13 @@ describe('Ärendets historik (#21)', () => {
     renderAs('MANAGER')
     fireEvent.click(
       await screen.findByRole('button', {
-        name: 'Visa historik för ärende #42',
+        name: 'Visa historik och kommentarer för ärende #42',
       }),
     )
     expect(await historyList()).toHaveLength(2)
-    fireEvent.click(screen.getByRole('button', { name: 'Dölj historik' }))
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Dölj historik och kommentarer' }),
+    )
     expect(
       screen.queryByRole('region', { name: 'Historik för ärende #42' }),
     ).toBeNull()
@@ -174,7 +176,7 @@ describe('Ärendets historik (#21)', () => {
     renderAs('TECHNICIAN')
     fireEvent.click(
       await screen.findByRole('button', {
-        name: 'Visa historik för ärende #42',
+        name: 'Visa historik och kommentarer för ärende #42',
       }),
     )
     expect(await historyList()).toHaveLength(2)

@@ -3,9 +3,10 @@ import { useEffect } from 'react'
 import { StatusBadge } from '../../shared/StatusBadge'
 import type { Ticket } from './ticketApi'
 import { categoryLabels, formatDateTime, priorityLabels } from './ticketLabels'
+import { TicketComments } from './TicketComments'
 import { TicketHistory } from './TicketHistory'
 
-// Detaljvyn för ett ärende, inklusive statushistorik (story 12).
+// Detaljvyn för ett ärende, inklusive statushistorik (story 12) och kommentarer (story 14).
 export function TicketDetailsModal({
   ticket,
   onClose,
@@ -91,6 +92,7 @@ export function TicketDetailsModal({
           )}
         </dl>
         <TicketHistory ticketId={ticket.id} />
+        <TicketComments ticketId={ticket.id} />
       </div>
     </div>
   )

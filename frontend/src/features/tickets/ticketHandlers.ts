@@ -6,6 +6,7 @@ import type {
   ManagerOpenTicket,
   TechnicianTicket,
   Ticket,
+  TicketComment,
   TicketHistoryEntry,
 } from './ticketApi'
 
@@ -13,6 +14,36 @@ let tickets: Ticket[] = []
 let managerTickets: ManagerOpenTicket[] = []
 let technicianTickets: TechnicianTicket[] = []
 let ticketHistories: Record<number, TicketHistoryEntry[]> = {}
+let ticketComments: Record<number, TicketComment[]> = {}
+
+/** Ange kommentarer (äldst först) för de ärenden som används i ett test. */
+export function resetTicketComments(
+  start: Record<number, TicketComment[]> = {},
+) {
+  ticketComments = Object.fromEntries(
+    Object.entries(start).map(([id, entries]) => [
+      id,
+      entries.map((comment) => ({ ...comment })),
+    ]),
+  )
+}
+
+const userFrom = (request: Request) =>
+  testUsers.find(
+    (u) => request.headers.get('Authorization') === `Bearer ${tokenFor(u)}`,
+  )
+
+// Samma regel som TicketAccess i backend: hyresgästens, teknikerns eller förvaltarens ärende.
+function canSeeTicket(user: (typeof testUsers)[number], ticketId: number) {
+  return (
+    (user.role === 'TENANT' &&
+      tickets.some((ticket) => ticket.id === ticketId)) ||
+    (user.role === 'TECHNICIAN' &&
+      technicianTickets.some((ticket) => ticket.id === ticketId)) ||
+    (user.role === 'MANAGER' &&
+      managerTickets.some((ticket) => ticket.id === ticketId))
+  )
+}
 
 /** Ange historik för de ärenden som används i ett test. */
 export function resetTicketHistories(
@@ -66,20 +97,50 @@ const technicianTransitions: Record<string, string[]> = {
 
 export const ticketHandlers = [
   http.get('/api/tickets/:ticketId/history', ({ request, params }) => {
-    const user = testUsers.find(
-      (u) => request.headers.get('Authorization') === `Bearer ${tokenFor(u)}`,
-    )
+    const user = userFrom(request)
     if (!user) return new HttpResponse(null, { status: 401 })
     const ticketId = Number(params.ticketId)
-    const allowed =
-      (user.role === 'TENANT' &&
-        tickets.some((ticket) => ticket.id === ticketId)) ||
-      (user.role === 'TECHNICIAN' &&
-        technicianTickets.some((ticket) => ticket.id === ticketId)) ||
-      (user.role === 'MANAGER' &&
-        managerTickets.some((ticket) => ticket.id === ticketId))
-    if (!allowed) return new HttpResponse(null, { status: 404 })
+    if (!canSeeTicket(user, ticketId))
+      return new HttpResponse(null, { status: 404 })
     return HttpResponse.json(ticketHistories[ticketId] ?? [])
+  }),
+  http.get('/api/tickets/:ticketId/comments', ({ request, params }) => {
+    const user = userFrom(request)
+    if (!user) return new HttpResponse(null, { status: 401 })
+    const ticketId = Number(params.ticketId)
+    if (!canSeeTicket(user, ticketId))
+      return HttpResponse.json(
+        { message: 'Ärendet hittades inte' },
+        { status: 404 },
+      )
+    return HttpResponse.json(ticketComments[ticketId] ?? [])
+  }),
+  http.post('/api/tickets/:ticketId/comments', async ({ request, params }) => {
+    const user = userFrom(request)
+    if (!user) return new HttpResponse(null, { status: 401 })
+    const ticketId = Number(params.ticketId)
+    if (!canSeeTicket(user, ticketId))
+      return HttpResponse.json(
+        { message: 'Ärendet hittades inte' },
+        { status: 404 },
+      )
+    const { body } = (await request.json()) as { body?: string }
+    if (!body?.trim())
+      return HttpResponse.json(
+        { message: 'Kommentaren får inte vara tom' },
+        { status: 400 },
+      )
+    const entries = (ticketComments[ticketId] ??= [])
+    const comment: TicketComment = {
+      id: 1000 + entries.length,
+      authorId: user.id,
+      authorName: user.name,
+      authorRole: user.role,
+      body: body.trim(),
+      createdAt: new Date().toISOString(),
+    }
+    entries.push(comment)
+    return HttpResponse.json(comment, { status: 201 })
   }),
   // Story #25: inkluderar CLOSED. Tidigare /open används oförändrad av ärendesidan.
   http.get('/api/dashboard/manager', ({ request }) => {
