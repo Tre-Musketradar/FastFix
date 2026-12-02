@@ -12,7 +12,7 @@ Alla Markdown-dokument i repot, med datum då de lades till. Varje nytt dokument
 | 2026-10-15 | [docs/README](README.md) | Innehållsförteckning för `docs/` |
 | 2026-10-15 | [projektforslag.md](projektforslag.md) | Projektförslaget: problemet, de tre rollerna, statusflödet, MoSCoW, arbetsfördelning och risker |
 | 2026-10-15 | [mvp.md](mvp.md) | Vad som ingår och inte ingår i första versionen |
-| 2026-10-15 | [user-stories.md](user-stories.md) | Den ordnade backloggen: 21 stories, U1, T1 och T2 med acceptanskriterier, prioritet och storlek |
+| 2026-10-15 | [user-stories.md](user-stories.md) | Den ordnade backloggen: 23 stories, U1, T1 och T2 med acceptanskriterier, prioritet och storlek |
 | 2026-10-15 | [gruppkontrakt.md](gruppkontrakt.md) | Hur vi samarbetar: tillgänglighet, kommunikation, frånvaro, beslut, kod och kvalitet. Signerat 2026-10-16 |
 | 2026-10-15 | [definition-of-done.md](definition-of-done.md) | Vad som krävs för att en story ska räknas som klar |
 | 2026-10-15 | [databasschema.md](databasschema.md) | Tabeller, relationer och enums (ER-diagram i Mermaid) |
@@ -117,3 +117,4 @@ Läxorna i den ordning vi fick dem, och materialet som hör till varje läxa. Al
 | 2026-11-02 | La till filerna för sprint 2 |
 | 2026-11-21 | Beslutsloggen har nu #10 |
 | 2026-11-23 | La till veckoplanerna för sprint 4 och 5 |
+| 2026-12-02 | `user-stories.md` har nu 23 stories (22 och 23 tillagda) |
