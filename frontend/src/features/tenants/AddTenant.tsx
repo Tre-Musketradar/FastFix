@@ -14,11 +14,16 @@ import {
 
 const addTenantSchema = z
   .object({
-    name: z
+    firstName: z
       .string()
       .trim()
-      .min(1, 'Namn måste anges')
-      .max(100, 'Namnet får vara högst 100 tecken'),
+      .min(1, 'Förnamn måste anges')
+      .max(50, 'Förnamnet får vara högst 50 tecken'),
+    lastName: z
+      .string()
+      .trim()
+      .min(1, 'Efternamn måste anges')
+      .max(50, 'Efternamnet får vara högst 50 tecken'),
     email: z
       .string()
       .trim()
@@ -63,7 +68,8 @@ const inputClass =
   'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700/20'
 
 const fields = [
-  { name: 'name', label: 'Namn', type: 'text' },
+  { name: 'firstName', label: 'Förnamn', type: 'text' },
+  { name: 'lastName', label: 'Efternamn', type: 'text' },
   { name: 'email', label: 'E-post', type: 'email' },
   { name: 'phone', label: 'Telefonnummer (valfritt)', type: 'tel' },
   { name: 'password', label: 'Lösenord', type: 'password' },
@@ -95,7 +101,8 @@ function AddTenantForm({ userId }: { userId: number }) {
   } = useForm<AddTenantFormData>({
     resolver: zodResolver(addTenantSchema),
     defaultValues: {
-      name: '',
+      firstName: '',
+      lastName: '',
       email: '',
       phone: '',
       password: '',
@@ -115,7 +122,8 @@ function AddTenantForm({ userId }: { userId: number }) {
 
   const onSubmit = (data: AddTenantFormData) => {
     mutation.mutate({
-      name: data.name,
+      firstName: data.firstName,
+      lastName: data.lastName,
       email: data.email,
       phone: data.phone.trim() || null,
       password: data.password,
@@ -128,8 +136,8 @@ function AddTenantForm({ userId }: { userId: number }) {
   return (
     <section className="flex flex-col gap-6">
       <div>
-        <Link to="/tickets" className="text-sm text-blue-700 hover:underline">
-          Tillbaka till ärenden
+        <Link to="/tenants" className="text-sm text-blue-700 hover:underline">
+          Tillbaka till hyresgäster
         </Link>
         <h1 className="mt-3 text-2xl font-bold">Lägg till hyresgäst</h1>
         <p className="mt-1 text-slate-600">
