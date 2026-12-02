@@ -8,6 +8,7 @@ import { useAuth } from '../auth/useAuth'
 import { propertyApi } from './propertyApi'
 import { apartmentApi, type Apartment } from './apartmentApi'
 import { ManageApartmentActions } from './ManageApartmentActions'
+import { TenantProfile } from '../tenants/TenantProfile'
 
 const schema = z.object({
   number: z
@@ -244,6 +245,14 @@ function ApartmentsContent({
                       ? 'Våning ej angiven'
                       : `Våning ${apartment.floor}`}
                   </span>
+                  {apartment.tenantId !== null && (
+                    <TenantProfile
+                      propertyId={propertyId}
+                      apartmentId={apartment.id}
+                      apartmentNumber={apartment.number}
+                      userId={userId}
+                    />
+                  )}
                   <ManageApartmentActions
                     apartment={apartment}
                     userId={userId}

@@ -43,6 +43,15 @@ INSERT INTO users (id, name, email, password_hash, role) VALUES
     (15, 'Sara Gustafsson', 'sara.gustafsson@example.com', '$2a$10$OuxMlF3JqIvPO9jOakJy6u/cbtVkN4eKWPnwoFdDwviclQh1GEIIu', 'TENANT'),
     (16, 'Nils Holm', 'nils.holm@example.com', '$2a$10$OuxMlF3JqIvPO9jOakJy6u/cbtVkN4eKWPnwoFdDwviclQh1GEIIu', 'TENANT');
 
+-- #93: Några exempel med telefonnummer; övriga hyresgäster saknar nummer.
+UPDATE users SET phone = CASE id
+    WHEN 6 THEN '070-123 45 67'
+    WHEN 7 THEN '070-234 56 78'
+    WHEN 8 THEN '070-345 67 89'
+    ELSE NULL
+END
+WHERE role = 'TENANT';
+
 -- Fastigheter (owner_id = förvaltaren)
 INSERT INTO properties (id, name, address, owner_id) VALUES
     (1, 'Solrosen', 'Solrosvägen 12, 123 45 Stockholm', 1),

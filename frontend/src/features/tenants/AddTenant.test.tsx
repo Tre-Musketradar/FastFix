@@ -127,6 +127,31 @@ describe('AddTenant', () => {
     expect((screen.getByLabelText('Namn') as HTMLInputElement).value).toBe('')
   })
 
+  it('skickar valfritt telefonnummer när hyresgäst registreras', async () => {
+    resetTenants(free)
+    let receivedPhone: string | null | undefined
+    server.use(
+      http.post('/api/tenants', async ({ request }) => {
+        const body = (await request.json()) as { phone?: string | null }
+        receivedPhone = body.phone
+        return HttpResponse.json(
+          { id: 101, name: 'Test Testsson' },
+          { status: 201 },
+        )
+      }),
+    )
+    renderAs('MANAGER')
+    await screen.findByLabelText('Lägenhet')
+    fillIn({
+      ...valid,
+      'Telefonnummer (valfritt)': '070-999 88 77',
+      Lägenhet: '4',
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Lägg till hyresgäst' }))
+    await screen.findByRole('status')
+    expect(receivedPhone).toBe('070-999 88 77')
+  })
+
   it('visar fel för tomma fält och olika lösenord utan att skicka', async () => {
     let posted = false
     server.use(
