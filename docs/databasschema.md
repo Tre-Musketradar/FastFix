@@ -18,7 +18,10 @@ erDiagram
     USERS {
         bigint id PK
         string name
+        string first_name
+        string last_name
         string email
+        string phone
         string password_hash
         user_role role
     }
@@ -78,7 +81,7 @@ Samma diagram som bild, med fler detaljer (unika kolumner, standardvärden och k
 
 | Tabell | Innehåll |
 |---|---|
-| `users` | En användare med e-post, lösenord (hashat) och roll. |
+| `users` | En användare med namn (även förnamn och efternamn var för sig), e-post, valfritt telefonnummer, lösenord (hashat) och roll. |
 | `properties` | En fastighet med namn och adress. Ägs av en förvaltare. |
 | `apartments` | En lägenhet i en fastighet. Numret är unikt inom fastigheten. Kan ha en hyresgäst. |
 | `tickets` | En felanmälan för en lägenhet: kategori, prioritet, status, rum, beskrivning och om huvudnyckel får användas. |
@@ -108,3 +111,4 @@ Värdena är samma i databasen, backend och frontend ([frontendplanen](frontend-
 | 2026-10-21 | La till diagrammet som bild (`bilder/databasschema.png` och `.mmd`) |
 | 2026-10-26 | La till avsnittet Testdata (`db/testdata.sql`) |
 | 2026-11-24 | Kolumnen `room` i `tickets` (`V3__ticket_room.sql`, fritt textfält). Testdatan har rum på alla ärenden |
+| 2026-12-02 | Kolumnerna `phone` (`V4__tenant_phone.sql`, #93) och `first_name`/`last_name` (`V5__user_first_last_name.sql`, #95) i `users`. `name` finns kvar och är "förnamn efternamn". Bilden `bilder/databasschema.png` är inte uppdaterad |
