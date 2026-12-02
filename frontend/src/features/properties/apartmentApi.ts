@@ -17,6 +17,22 @@ export type CreateApartmentInput = {
 export const apartmentApi = {
   list: (propertyId: number) =>
     apiFetch<Apartment[]>(`/api/properties/${propertyId}/apartments`),
+  update: (
+    propertyId: number,
+    apartmentId: number,
+    input: CreateApartmentInput,
+  ) =>
+    apiFetch<Apartment>(
+      `/api/properties/${propertyId}/apartments/${apartmentId}`,
+      {
+        method: 'PUT',
+        body: JSON.stringify(input),
+      },
+    ),
+  remove: (propertyId: number, apartmentId: number) =>
+    apiFetch<void>(`/api/properties/${propertyId}/apartments/${apartmentId}`, {
+      method: 'DELETE',
+    }),
   create: (propertyId: number, input: CreateApartmentInput) =>
     apiFetch<Apartment>(`/api/properties/${propertyId}/apartments`, {
       method: 'POST',

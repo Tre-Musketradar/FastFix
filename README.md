@@ -142,6 +142,107 @@ feature/<namn>  ──PR──▶  staging  ──PR──▶  main
 
 Mer information i [CONTRIBUTING.md](docs/CONTRIBUTING.md) och [uppstart.md](docs/uppstart.md).
 
+## Deploy (Render + Neon)
+
+Så här publicerar man appen gratis på internet, utan att ändra någon kod:
+
+| Del | Tjänst | Typ |
+|---|---|---|
+| Databas | [Neon](https://neon.com) | PostgreSQL (gratis) |
+| Backend | [Render](https://render.com) | Web Service med `backend/Dockerfile` (gratis) |
+| Frontend | Render | Static Site som skickar vidare `/api/*` till backend (gratis) |
+
+Frontend anropar alltid `/api/...` på sin egen adress. Static Site skickar vidare de anropen till backend (en *rewrite*), så det behövs ingen CORS och ingen backendadress i frontendkoden.
+
+Deploya från `main` (som bara uppdateras via release-PR från `staging`).
+
+### 1. Databasen i Neon
+
+1. Skapa ett konto och ett projekt på Neon. Välj PostgreSQL 17 och en region i Europa (t.ex. Frankfurt).
+2. Öppna **Connect** och stäng av **Connection pooling**. Flyway ska använda den direkta anslutningen: värdnamnet får **inte** innehålla `-pooler`.
+3. Neon visar en adress i formen `postgresql://ANVÄNDARE:LÖSENORD@VÄRD/DATABAS?sslmode=require`. Spara de fyra delarna, de behövs i steg 2.
+
+Tabellerna skapas inte här: Flyway skapar dem när backend startar första gången.
+
+### 2. Backend på Render (Web Service)
+
+1. Skapa ett konto på Render och koppla det till GitHub (organisationen Tre-Musketradar).
+2. **New → Web Service**, välj repot och fyll i:
+
+   | Fält | Värde |
+   |---|---|
+   | Name | `felanmalan-backend` (blir en del av adressen) |
+   | Branch | `main` |
+   | Root Directory | `backend` |
+   | Language | Docker |
+   | Instance Type | Free |
+   | Health Check Path (under Advanced) | `/actuator/health` |
+
+3. Lägg till miljövariablerna (**Environment**). De ligger bara hos Render, aldrig i repot:
+
+   | Nyckel | Värde |
+   |---|---|
+   | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://VÄRD/DATABAS?sslmode=require` (från Neon, utan användare och lösenord) |
+   | `SPRING_DATASOURCE_USERNAME` | användaren från Neon |
+   | `SPRING_DATASOURCE_PASSWORD` | lösenordet från Neon |
+   | `JWT_SECRET` | en lång slumpad sträng, minst 32 tecken, t.ex. från `openssl rand -base64 48` |
+   | `PORT` | `8080` (backend lyssnar på 8080, Render använder annars 10000) |
+
+4. **Create Web Service**. Första bygget tar några minuter. Klart när loggen visar att Flyway har kört `V1`–`V3` och `https://felanmalan-backend.onrender.com/actuator/health` svarar `{"status":"UP"}`.
+
+### 3. Frontend på Render (Static Site)
+
+1. **New → Static Site**, samma repo:
+
+   | Fält | Värde |
+   |---|---|
+   | Name | `felanmalan` |
+   | Branch | `main` |
+   | Root Directory | `frontend` |
+   | Build Command | `npm ci && npm run build` |
+   | Publish Directory | `dist` |
+
+2. Miljövariabel: `NODE_VERSION` = `24` (samma som i CI).
+3. Under **Redirects/Rewrites**, lägg till två regler i **den här ordningen** (den första måste stå överst):
+
+   | Source | Destination | Action |
+   |---|---|---|
+   | `/api/*` | `https://felanmalan-backend.onrender.com/api/*` | Rewrite |
+   | `/*` | `/index.html` | Rewrite |
+
+   Den första skickar API-anropen till backend (inklusive `Authorization`). Den andra gör att sidor som `/tickets` och `/properties/1` fungerar när man laddar om dem.
+4. **Create Static Site**. Appen finns sedan på `https://felanmalan.onrender.com`.
+
+### 4. Användare och testdata
+
+Efter första starten finns de tre användarna från `V2__seed.sql`, men de har lösenordet `test1234`, som står i det här publika repot. **Byt lösenord innan ni delar adressen.**
+
+1. Vill ni ha hela testdatan (16 användare, ärenden, kommentarer): kör `db/testdata.sql` mot Neon, antingen genom att klistra in filen i Neons **SQL Editor** eller med `psql "ADRESSEN-FRÅN-NEON" -f db/testdata.sql`. Filen tömmer alla tabeller först.
+2. Byt lösenord för alla användare i Neons SQL Editor (byt `NYTT-LÖSENORD`):
+
+   ```sql
+   CREATE EXTENSION IF NOT EXISTS pgcrypto;
+   UPDATE users SET password_hash = crypt('NYTT-LÖSENORD', gen_salt('bf', 10));
+   ```
+
+   `crypt(..., gen_salt('bf'))` ger en BCrypt-hash, samma format som backend använder. Det nya lösenordet ger ni till läraren direkt, inte i repot eller i en issue.
+
+Det lokala lösenordet (`test1234`) påverkas inte: det här ändrar bara databasen i Neon.
+
+### Deploya en ny version
+
+1. Gör en release-PR `staging → main` och merga den som vanligt.
+2. Render bygger om backend och frontend automatiskt när `main` ändras (**Auto-Deploy**, på som standard). Följ bygget under **Events** för varje tjänst.
+3. Nya Flyway-migrationer (`V4__...`) körs automatiskt mot Neon när den nya backenden startar. Testdatan körs aldrig automatiskt.
+
+### Bra att veta
+
+- **Viloläge:** gratistjänster på Render somnar efter 15 minuter utan trafik och tar ungefär en minut att vakna. Öppna `/actuator/health` på backend en stund före en demo eller review. Neon pausar också databasen när den inte används, men vaknar på några sekunder.
+- **Fel `502` eller sidan svarar inte:** backend har somnat eller startar fortfarande. Vänta en minut och ladda om.
+- **Inloggningen fungerar inte alls:** kontrollera att `/api/*`-regeln står **före** `/*` och att adressen i den pekar på backend.
+- **Backend startar inte:** titta i loggen under **Logs**. Vanligast är fel `SPRING_DATASOURCE_URL` (saknar `jdbc:` eller `?sslmode=require`, eller använder `-pooler`-värden) eller ett för kort `JWT_SECRET`.
+- **Backend startar om av sig själv (slut på minne):** gratisinstansen har 512 MB. Lägg då till miljövariabeln `JAVA_TOOL_OPTIONS` = `-Xmx300m` så att Java håller sig under gränsen.
+
 ## Dokumentation
 
 | Dokument | Innehåll |

@@ -82,6 +82,18 @@ class TenantControllerTests {
     }
 
     @Test
+    void managerCanSetOptionalPhoneWhenCreatingTenant() throws Exception {
+        String email = UUID.randomUUID() + "@example.test";
+        String body = """
+                {"name":"Ny hyresgäst","email":"%s","password":"hemligt123",
+                 "apartmentId":%d,"phone":" 070-999 88 77 "}
+                """.formatted(email, free.getId());
+        create(manager, body).andExpect(status().isCreated());
+        Long id = users.findByEmail(email).orElseThrow().getId();
+        assertThat(users.findById(id).orElseThrow().getPhone()).isEqualTo("070-999 88 77");
+    }
+
+    @Test
     void conflictsExplainWhatIsWrong() throws Exception {
         create(manager, body("Ny", existingTenant.getEmail(), free.getId()))
                 .andExpect(status().isConflict())

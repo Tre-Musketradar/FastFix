@@ -13,6 +13,19 @@ public interface ApartmentRepository extends JpaRepository<Apartment, Long> {
 
     boolean existsByPropertyIdAndNumber(Long propertyId, String number);
 
+    boolean existsByPropertyId(Long propertyId);
+
+    Optional<Apartment> findByIdAndPropertyId(Long id, Long propertyId);
+
+    boolean existsByPropertyIdAndNumberAndIdNot(Long propertyId, String number, Long id);
+
+    // Skydda ärenden och historik från att tas bort av misstag.
+    @Query(value = "select exists (select 1 from tickets where apartment_id = :apartmentId and status <> 'CLOSED')", nativeQuery = true)
+    boolean hasOpenTickets(@Param("apartmentId") Long apartmentId);
+
+    @Query(value = "select exists (select 1 from tickets where apartment_id = :apartmentId)", nativeQuery = true)
+    boolean hasAnyTickets(@Param("apartmentId") Long apartmentId);
+
     // tenant_id är UNIQUE: en hyresgäst har högst en lägenhet
     Optional<Apartment> findByTenantId(Long tenantId);
 

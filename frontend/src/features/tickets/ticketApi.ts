@@ -1,5 +1,6 @@
 import { apiFetch } from '../../shared/apiClient'
 import type {
+  Role,
   TicketCategory,
   TicketPriority,
   TicketStatus,
@@ -102,9 +103,26 @@ export type CreateTicketInput = {
 }
 
 
+// En kommentar på ett ärende (story 14), samma fält som TicketComment i backend.
+export type TicketComment = {
+  id: number
+  authorId: number
+  authorName: string
+  authorRole: Role
+  body: string
+  createdAt: string
+}
+
 export const ticketApi = {
   history: (ticketId: number) =>
     apiFetch<TicketHistoryEntry[]>(`/api/tickets/${ticketId}/history`),
+  comments: (ticketId: number) =>
+    apiFetch<TicketComment[]>(`/api/tickets/${ticketId}/comments`),
+  addComment: (ticketId: number, body: string) =>
+    apiFetch<TicketComment>(`/api/tickets/${ticketId}/comments`, {
+      method: 'POST',
+      body: JSON.stringify({ body }),
+    }),
   mine: () => apiFetch<Ticket[]>('/api/tickets/mine'),
   openForManager: () => apiFetch<ManagerOpenTicket[]>('/api/tickets/open'),
   assigned: () => apiFetch<TechnicianTicket[]>('/api/tickets/assigned'),

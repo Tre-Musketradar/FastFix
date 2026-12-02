@@ -5,6 +5,7 @@ import type { TicketStatus } from '../../shared/types'
 import { ticketApi } from './ticketApi'
 import { AssignTechnicianForm } from './AssignTechnicianForm'
 import { CloseTicketButton } from './CloseTicketButton'
+import { TicketComments } from './TicketComments'
 import { TicketHistory } from './TicketHistory'
 import { categoryLabels, formatDate, priorityLabels } from './ticketLabels'
 
@@ -217,8 +218,8 @@ export function ManagerOpenTickets({ userId }: { userId: number }) {
                               className="text-sm font-semibold text-blue-700 hover:underline"
                             >
                               {historyId === ticket.id
-                                ? 'Dölj historik'
-                                : `Visa historik för ärende #${ticket.id}`}
+                                ? 'Dölj historik och kommentarer'
+                                : `Visa historik och kommentarer för ärende #${ticket.id}`}
                             </button>
                             {ticket.status === 'RESOLVED' ? (
                               <CloseTicketButton
@@ -255,6 +256,7 @@ export function ManagerOpenTickets({ userId }: { userId: number }) {
                         <tr>
                           <td colSpan={8} className="bg-slate-50 px-5 py-4">
                             <TicketHistory ticketId={ticket.id} />
+                            <TicketComments ticketId={ticket.id} />
                           </td>
                         </tr>
                       )}
