@@ -21,7 +21,7 @@ export default function App() {
         }
       >
         <Route path="/tickets" element={<TicketsPage />} />
-        <Route path="/tickets/new" element={<CreateTicketPage />} />
+        <Route path="/tickets/new" element={<CreateTicketPage userId={0} />} />
         <Route path="/properties" element={<PropertiesPage />} />
         <Route path="/properties/:propertyId" element={<ApartmentsPage />} />
         <Route path="/tenants/new" element={<AddTenant />} />

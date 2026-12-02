@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { useAuth } from '../auth/useAuth'
 import type { Role } from '../../shared/types'
 import { MyTickets } from './MyTickets'
@@ -33,6 +34,14 @@ export function TicketsPage() {
         <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
         <p className="text-slate-600">{text}</p>
       </div>
+      {user.role === 'TENANT' && (
+        <Link
+          to="/tickets/new"
+          className="self-start rounded-md bg-[#0052CC] px-4 py-2 font-medium text-white"
+        >
+          Ny felanmälan
+        </Link>
+      )}
       {user.role === 'TENANT' && <MyApartment userId={user.id} />}
       {user.role === 'TENANT' && <MyTickets userId={user.id} />}
       {user.role === 'TECHNICIAN' && <TechnicianTickets userId={user.id} />}

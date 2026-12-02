@@ -22,7 +22,7 @@ const schema = z.object({
 
 type FormValues = z.infer<typeof schema>
 
-export function CreateTicketPage() {
+export function CreateTicketPage(id: { userId: number }) {
   const { user } = useAuth()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
@@ -35,7 +35,7 @@ export function CreateTicketPage() {
 
   const createTicket = useMutation({
     mutationFn: (values: FormValues) =>
-      ticketApi.create({
+      ticketApi.create({ // hämtar metoden från api:et
         category: values.category as TicketCategory,
         room: values.room,
         description: values.description,

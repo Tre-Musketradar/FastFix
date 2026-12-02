@@ -21,12 +21,12 @@ class TicketServiceTests {
     private TicketRepository tickets;
     private ApartmentRepository apartments;
     private TicketService service;
-
+ 
     @BeforeEach
     void setUp() {
         tickets = mock(TicketRepository.class);
         apartments = mock(ApartmentRepository.class);
-        service = new TicketService(tickets, apartments);
+        service = new TicketService(tickets, apartments, null);
     }
 
     @Test

@@ -63,6 +63,34 @@ class TenantTicketControllerTests {
                 .andExpect(jsonPath("$.priority").value("NORMAL"));
     }
 
+        @Test
+    void createdTicketWritesInitialStatusHistoryRow() throws Exception {
+        User manager = newUser("Testförvaltare", "MANAGER");
+        User tenant = newUser("Testhyresgäst", "TENANT");
+        Apartment apartment = newApartment(manager, tenant);
+
+        mvc.perform(post("/api/tickets")
+                        .header("Authorization", "Bearer " + tokens.createToken(tenant))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                    {"category":"PLUMBING","room":"Kök","description":"Kranen droppar","masterKeyAllowed":false}
+                    """))
+                .andExpect(status().isCreated());
+
+        Long historyRows = jdbc.queryForObject("""
+                select count(*)
+                from status_history sh
+                join tickets t on t.id = sh.ticket_id
+                where t.apartment_id = ?
+                  and sh.old_status is null
+                  and sh.new_status = 'NEW'
+                  and sh.changed_by = ?
+                """, Long.class, apartment.getId(), tenant.getId());
+
+        assertThat(historyRows).isEqualTo(1L);
+    }
+
+
     @Test
     void apartmentIdInBodyIsIgnoredAndTicketUsesTenantsApartment() throws Exception {
         User manager = newUser("Testförvaltare", "MANAGER");
