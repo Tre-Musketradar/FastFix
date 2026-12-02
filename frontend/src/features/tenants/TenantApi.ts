@@ -3,6 +3,7 @@ import { apiFetch } from '../../shared/apiClient'
 export interface CreateTenantRequest {
   name: string
   email: string
+  phone?: string | null
   password: string
   apartmentId: number
 }
