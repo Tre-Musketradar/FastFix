@@ -7,7 +7,7 @@ import { ApartmentsPage } from './features/properties/ApartmentsPage'
 import { TicketsPage } from './features/tickets/TicketsPage'
 import { AddTenant } from './features/tenants/AddTenant'
 import { Layout } from './shared/Layout'
-import { CreateTicketPage } from './features/tickets/CreateTIcket'
+import { CreateTicketPage } from './features/tickets/CreateTicketPage'
 
 // En rad per sida. Sidorna ligger i sin funktions mapp (docs/projektstruktur.md).
 export default function App() {
