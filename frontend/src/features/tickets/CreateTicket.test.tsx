@@ -45,12 +45,12 @@ const MSG = {
   serverError: 'Kunde inte skicka felanmälan.',
 }
 
-function submit() {
+async function submit() {
   fireEvent.click(screen.getByRole('button', { name: 'Skicka felanmälan' }))
 }
 
 
-function renderAs(role: string, path: string) {
+async function renderAs(role: string, path: string) {
   const user = testUsers.find((u) => u.role === role)!
   tokenStorage.set(tokenFor(user))
   render(
@@ -64,7 +64,7 @@ function renderAs(role: string, path: string) {
   )
 }
 
-function fillForm({ masterKey = true }: { masterKey?: boolean } = {}) {
+async function fillForm({ masterKey = true }: { masterKey?: boolean } = {}) {
   fireEvent.change(screen.getByLabelText('Kategori'), {
     target: { value: 'PLUMBING' },
   })
@@ -81,7 +81,7 @@ describe('CreateTicket', () => {
   it('visar felmeddelanden när formuläret skickas tomt', async () => {
     renderAs('TENANT', '/tickets/new')
 
-    submit()
+    await submit()
 
     expect(await screen.findByText(MSG.category)).toBeTruthy()
     expect(screen.getByText(MSG.room)).toBeTruthy()
@@ -92,8 +92,8 @@ describe('CreateTicket', () => {
   it('kräver att huvudnyckel väljs', async () => {
     renderAs('TENANT', '/tickets/new')
 
-    fillForm({ masterKey: false })
-    submit()
+    await fillForm({ masterKey: false })
+    await submit()
 
     expect(await screen.findByText(MSG.masterKey)).toBeTruthy()
     expect(screen.queryByText(MSG.room)).toBeNull()
@@ -103,8 +103,8 @@ describe('CreateTicket', () => {
   it('skapar ärendet och visar det i Mina ärenden', async () => {
     renderAs('TENANT', '/tickets/new')
 
-    fillForm()
-    submit()
+    await fillForm()
+    await submit()
 
     expect(
       await screen.findByRole('button', { name: /Duschen läcker/ }),
@@ -129,8 +129,8 @@ describe('CreateTicket', () => {
     )
     renderAs('TENANT', '/tickets/new')
 
-    fillForm()
-    submit()
+    await fillForm()
+    await submit()
 
     expect(await screen.findByText(MSG.serverError)).toBeTruthy()
   })
