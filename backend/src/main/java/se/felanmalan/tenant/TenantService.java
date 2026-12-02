@@ -58,6 +58,9 @@ public class TenantService {
                 Role.TENANT
         );
 
+        tenant.setPhone(request.phone() == null || request.phone().isBlank()
+                ? null : request.phone().trim());
+
         // Flushing catches the UNIQUE constraints on users.email and apartments.tenant_id
         // even if two requests race each other.
         User savedTenant;

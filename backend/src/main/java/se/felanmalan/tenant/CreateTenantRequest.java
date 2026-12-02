@@ -19,6 +19,13 @@ public record CreateTenantRequest(
         String password,
 
         @NotNull(message = "Lägenhet måste anges")
-        Long apartmentId
+        Long apartmentId,
+
+        @Size(max = 40, message = "Telefonnumret får vara högst 40 tecken")
+        String phone
 ) {
+    // Behåll kompatibilitet med befintliga tester och anrop utan telefonnummer.
+    public CreateTenantRequest(String name, String email, String password, Long apartmentId) {
+        this(name, email, password, apartmentId, null);
+    }
 }

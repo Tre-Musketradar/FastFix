@@ -24,6 +24,7 @@ const addTenantSchema = z
       .trim()
       .min(1, 'E-post är obligatoriskt')
       .email('Ange en giltig e-postadress'),
+    phone: z.string().trim().max(40, 'Telefonnumret får vara högst 40 tecken'),
     password: z.string().min(8, 'Lösenordet måste vara minst 8 tecken'),
     confirmPassword: z.string().min(1, 'Bekräfta lösenordet'),
     // Värden i en select är strängar, så schemat använder sträng här
@@ -64,6 +65,7 @@ const inputClass =
 const fields = [
   { name: 'name', label: 'Namn', type: 'text' },
   { name: 'email', label: 'E-post', type: 'email' },
+  { name: 'phone', label: 'Telefonnummer (valfritt)', type: 'tel' },
   { name: 'password', label: 'Lösenord', type: 'password' },
   { name: 'confirmPassword', label: 'Repetera lösenord', type: 'password' },
 ] as const
@@ -95,6 +97,7 @@ function AddTenantForm({ userId }: { userId: number }) {
     defaultValues: {
       name: '',
       email: '',
+      phone: '',
       password: '',
       confirmPassword: '',
       apartmentId: '',
@@ -114,6 +117,7 @@ function AddTenantForm({ userId }: { userId: number }) {
     mutation.mutate({
       name: data.name,
       email: data.email,
+      phone: data.phone.trim() || null,
       password: data.password,
       apartmentId: Number(data.apartmentId),
     })

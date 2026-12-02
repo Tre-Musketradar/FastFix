@@ -31,6 +31,9 @@ public class User {
 	@Column(name = "password_hash", nullable = false)
 	private String passwordHash;
 
+	@Column(length = 40)
+	private String phone;
+
 	// PostgreSQL-enum: utan @JdbcTypeCode försöker Hibernate spara varchar (beslut #7)
 	@Enumerated(EnumType.STRING)
 	@JdbcTypeCode(SqlTypes.NAMED_ENUM)
@@ -57,6 +60,14 @@ public class User {
 
 	public String getEmail() {
 		return email;
+	}
+
+	public String getPhone() {
+		return phone;
+	}
+
+	public void setPhone(String phone) {
+		this.phone = phone;
 	}
 
 	public String getPasswordHash() {
