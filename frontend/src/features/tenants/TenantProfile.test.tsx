@@ -19,6 +19,7 @@ import {
   it,
 } from 'vitest'
 import App from '../../App'
+import { tenantHandlers } from './tenantHandlers'
 import { tokenStorage } from '../../shared/apiClient'
 import { AuthProvider } from '../auth/AuthProvider'
 import { authHandlers, testUsers, tokenFor } from '../auth/authHandlers'
@@ -73,6 +74,7 @@ const server = setupServer(
   ...propertyHandlers,
   ...apartmentHandlers,
   ...tenantProfileHandlers,
+  ...tenantHandlers,
 )
 
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
@@ -115,7 +117,7 @@ describe('Tenant profile – #93', () => {
     const dialog = await screen.findByRole('dialog', {
       name: 'Hyresgästprofil för lägenhet 1102',
     })
-    expect(within(dialog).getByText('Anna Andersson')).toBeDefined()
+    expect(await within(dialog).findByText('Anna Andersson')).toBeDefined()
     expect(within(dialog).getByText('070-123 45 67')).toBeDefined()
     expect(within(dialog).getByText('anna@example.com')).toBeDefined()
     fireEvent.click(within(dialog).getByRole('button', { name: 'Stäng' }))
@@ -129,7 +131,7 @@ describe('Tenant profile – #93', () => {
       await screen.findByRole('button', { name: 'Visa hyresgäst' }),
     )
     const dialog = await screen.findByRole('dialog')
-    expect(within(dialog).getAllByText('Ej angivet')).toHaveLength(2)
+    expect(await within(dialog).findAllByText('Ej angivet')).toHaveLength(2)
     expect(within(dialog).getByText('Anna Andersson')).toBeDefined()
   })
 

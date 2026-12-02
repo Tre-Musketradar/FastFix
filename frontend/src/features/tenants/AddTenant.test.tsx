@@ -141,7 +141,10 @@ describe('AddTenant', () => {
       }),
     )
     renderAs('MANAGER')
-    await screen.findByLabelText('Lägenhet')
+    const select = await screen.findByLabelText('Lägenhet')
+    await waitFor(() =>
+      expect(within(select).getAllByRole('option')).toHaveLength(3),
+    )
     fillIn({
       ...valid,
       'Telefonnummer (valfritt)': '070-999 88 77',
