@@ -52,7 +52,8 @@ public class TenantService {
         }
 
         User tenant = new User(
-                request.name().trim(),
+                request.firstName().trim(),
+                request.lastName().trim(),
                 email,
                 passwordEncoder.encode(request.password()),
                 Role.TENANT
