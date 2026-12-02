@@ -5,6 +5,7 @@ import { StatusBadge } from '../../shared/StatusBadge'
 import type { TicketPriority } from '../../shared/types'
 import { ticketApi } from './ticketApi'
 import { TicketStatusActions } from './TicketStatusActions'
+import { TicketComments } from './TicketComments'
 import { TicketHistory } from './TicketHistory'
 import { categoryLabels, formatDate, priorityLabels } from './ticketLabels'
 
@@ -130,11 +131,14 @@ export function TechnicianTickets({ userId }: { userId: number }) {
                 className="text-sm font-semibold text-blue-700 hover:underline"
               >
                 {historyId === ticket.id
-                  ? 'Dölj historik'
-                  : `Visa historik för ärende #${ticket.id}`}
+                  ? 'Dölj historik och kommentarer'
+                  : `Visa historik och kommentarer för ärende #${ticket.id}`}
               </button>
               {historyId === ticket.id && (
-                <TicketHistory ticketId={ticket.id} />
+                <>
+                  <TicketHistory ticketId={ticket.id} />
+                  <TicketComments ticketId={ticket.id} />
+                </>
               )}
             </div>
 
