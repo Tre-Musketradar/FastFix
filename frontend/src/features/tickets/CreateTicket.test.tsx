@@ -46,26 +46,13 @@ const MSG = {
 }
 
 async function submit() {
-  fireEvent.click(screen.getByRole('button', { name: 'Skicka felanmälan' }))
-}
-
-
-async function renderAs(role: string, path: string) {
-  const user = testUsers.find((u) => u.role === role)!
-  tokenStorage.set(tokenFor(user))
-  render(
-    <QueryClientProvider client={new QueryClient()}>
-      <MemoryRouter initialEntries={[path]}>
-        <AuthProvider>
-          <App />
-        </AuthProvider>
-      </MemoryRouter>
-    </QueryClientProvider>,
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Skicka felanmälan' }),
   )
 }
 
 async function fillForm({ masterKey = true }: { masterKey?: boolean } = {}) {
-  fireEvent.change(screen.getByLabelText('Kategori'), {
+  fireEvent.change(await screen.findByLabelText('Kategori'), {
     target: { value: 'PLUMBING' },
   })
   fireEvent.change(screen.getByLabelText('Rum'), {
@@ -76,6 +63,21 @@ async function fillForm({ masterKey = true }: { masterKey?: boolean } = {}) {
   })
   if (masterKey) fireEvent.click(screen.getByRole('radio', { name: 'Ja' }))
 }
+
+
+    function renderAs(role: string, path: string) {
+      const user = testUsers.find((u) => u.role === role)!
+      tokenStorage.set(tokenFor(user))
+      render(
+        <QueryClientProvider client={new QueryClient()}>
+          <MemoryRouter initialEntries={[path]}>
+            <AuthProvider>
+              <App />
+            </AuthProvider>
+          </MemoryRouter>
+        </QueryClientProvider>,
+      )
+    }
 
 describe('CreateTicket', () => {
   it('visar felmeddelanden när formuläret skickas tomt', async () => {
