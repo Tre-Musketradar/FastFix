@@ -32,7 +32,7 @@
 
 ## Vad gick mindre bra?
 
-- Efter måndagen kom nästan inget in på GitHub. Ingen sa till att arbetet stod still.
+- Efter måndagen kom nästan inget in på GitHub.
 - Ingen PR öppnades för #11 eller #13, så ingen kunde se eller hjälpa till med koden.
 - #13 byggdes på en gammal version av `staging`, utan story 1. Det blir dubbelt arbete.
 - Ingen standup loggades.
