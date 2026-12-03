@@ -31,6 +31,8 @@ Backloggen för Felanmälan. Varje rad finns som en issue och ligger på [boarde
 | 16 | Story | Översikt för förvaltaren | Should | M | Översikt | [#25](https://github.com/Tre-Musketradar/FastFix/issues/25) |
 | 17 | Story | Ändra och ta bort fastigheter och lägenheter | Should | M | Fastigheter | [#26](https://github.com/Tre-Musketradar/FastFix/issues/26) |
 | 18 | Story | Bifoga bild | Should | L | Kommunikation | [#27](https://github.com/Tre-Musketradar/FastFix/issues/27) |
+| 22 | Story | Visa hyresgästens profil | Should | M | Fastigheter | [#93](https://github.com/Tre-Musketradar/FastFix/issues/93) |
+| 23 | Story | Hantera och visa alla hyresgäster | Should | M | Fastigheter | [#95](https://github.com/Tre-Musketradar/FastFix/issues/95) |
 | T2 | Teknisk | Deploy | Should | M | — | [#28](https://github.com/Tre-Musketradar/FastFix/issues/28) |
 | 19 | Story | Prioritet med SLA | Could | M | Ärendeflöde | [#29](https://github.com/Tre-Musketradar/FastFix/issues/29) |
 | 20 | Story | E-postnotis vid statusändring | Could | M | Kommunikation | [#30](https://github.com/Tre-Musketradar/FastFix/issues/30) |
@@ -220,6 +222,31 @@ Valet av tjänster skrivs in i [beslutsloggen](beslutslogg.md). Automatisk deplo
 - [ ] För stora filer (över 5 MB) eller fel filtyp ger ett felmeddelande.
 - [ ] Bilden visas på ärendet för teknikern och förvaltaren.
 
+### 22. Visa hyresgästens profil — M
+
+Tillagd i sprint 5 (2026-12-02).
+
+> Som förvaltare vill jag kunna visa en profil med information om hyresgästen som hyr lägenheten så att jag enkelt kan se och ta del av hyresgästens kontaktuppgifter vid behov.
+
+- [ ] Förvaltaren kan öppna och visa en profil för hyresgästen som hyr lägenheten.
+- [ ] Profilen visar hyresgästens fullständiga namn, telefonnummer och e-postadress.
+- [ ] Om någon kontaktuppgift saknas visas detta tydligt i stället för ett tomt fält.
+
+Profilen hör till den aktuella lägenheten och dess aktiva hyresgäst.
+
+### 23. Hantera och visa alla hyresgäster — M
+
+Tillagd i sprint 5 (2026-12-02).
+
+> Som förvaltare vill jag ha en samlad tabell över alla hyresgäster så att jag enkelt kan hitta, visa och hantera hyresgäster utan att behöva navigera mellan olika byggnader och lägenheter.
+
+- [ ] En tabell visar hyresgästerna med förnamn och efternamn i separata kolumner och vilken lägenhet de är kopplade till.
+- [ ] Förvaltaren kan ändra en hyresgästs uppgifter (namn, e-post, telefon) och flytta hyresgästen till en annan ledig lägenhet.
+- [ ] Förvaltaren kan ta bort en hyresgäst efter en bekräftelse. En hyresgäst med ärenden eller kommentarer kan inte tas bort, och ett felmeddelande förklarar varför.
+- [ ] Klickar förvaltaren på en hyresgäst öppnas ett fönster med fullständigt namn, byggnad, lägenhet, telefonnummer och e-postadress (samma fönster som i story 22).
+
+Förvaltaren ser hyresgästerna i sina egna fastigheter och hyresgäster som inte har någon lägenhet. Förnamn och efternamn sparas i egna kolumner.
+
 ## Could (om tid finns)
 
 ### 19. Prioritet med SLA — M
@@ -276,3 +303,9 @@ Medvetet bortvalt i det här projektet. Skrivs inte som stories och får ingen s
 - **Storlekar:** referensstoryn är "Skapa felanmälan" = M. Stämmer resten jämfört med den?
 - **Story 17** var CRUD i projektförslagets Must-lista. Här är den flyttad till Should, eftersom MVP-demon fungerar utan att man kan ändra eller ta bort. Håller alla med?
 - **Story 4:** registrerar sig hyresgäster själva, eller skapas de av förvaltaren? Utkastet utgår från förvaltaren.
+
+## Ändringar
+
+| Datum | Ändring |
+|---|---|
+| 2026-12-02 | Story 22 (Visa hyresgästens profil, #93) och 23 (Hantera och visa alla hyresgäster, #95) tillagda som Should. De kom till i sprint 5 och behövs inte för MVP-flödet. |
