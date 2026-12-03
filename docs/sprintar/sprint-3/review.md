@@ -1,9 +1,9 @@
 # Sprint review: sprint 3
 
-> **Ifylld i efterhand (2026-12-03).** Underlaget är PR:er, issues och commits på GitHub och teamets egna anteckningar. Det som inte går att se där står som *(fyll i)*.
+> **Ifylld i efterhand (2026-12-03).** Underlaget är PR:er, issues och commits på GitHub och teamets egna anteckningar.
 
 **Datum:** måndag 2026-11-16
-**Deltagare:** *(fyll i)*
+**Deltagare:** Jose Muñoz, Martin Friis, Ermias Demessie
 
 ## Del 1: Förberedelse
 
@@ -37,7 +37,7 @@ Inget nytt att visa från `main`.
 
 ### Feedback
 
-- *(fyll i)*
+- Läraren följde upp hur appen gick. Vi hade inget nytt att visa efter sjukveckan och berättade hur vi skulle ta igen det.
 
 ### Ändringar i backloggen
 

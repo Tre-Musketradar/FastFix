@@ -11,7 +11,7 @@
 > **Ifylld i efterhand (2026-12-03).** Ermias loggade sprint 1 på grenen `docs/standup---sprint-1` (i `sprint-mall/standup.md` av misstag, och grenen mergades aldrig). Närvaron nedan kommer från hans logg. "Igår" och "Idag" är kompletterade med det som syns på GitHub (commits och PR:er) samma dag.
 
 **Scrum Master:** Ermias Demessie
-**Tid och plats:** *(fyll i)*. Enligt loggen hölls standupen bara på tisdagen.
+**Tid och plats:** ingen fast tid antecknad. Enligt loggen hölls standupen bara på tisdagen.
 
 ## Tisdag 2026-10-27
 

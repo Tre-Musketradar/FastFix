@@ -75,7 +75,7 @@ Samma dag (2026-11-02) granskade Martin och Ermias alla story 1-PR:er och de mer
 
 ### Feedback
 
-- *(fyll i: lärarens feedback på reviewn)*
+- Läraren följde upp hur appen gick: vi visade vad som var klart och vad som pågick och fick feedback på det. Inga särskilda ändringar kom från mötet.
 
 ### Ändringar i backloggen
 

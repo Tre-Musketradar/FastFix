@@ -1,9 +1,9 @@
 # Sprint review: sprint 5
 
-> **Ifylld i efterhand (2026-12-03).** Underlaget är PR:er, issues och commits på GitHub och teamets egna anteckningar. Det som inte går att se där står som *(fyll i)*.
+> **Ifylld i efterhand (2026-12-03).** Underlaget är PR:er, issues och commits på GitHub och teamets egna anteckningar.
 
 **Datum:** måndag 2026-11-30 (review med läraren)
-**Deltagare:** *(fyll i)*
+**Deltagare:** Jose Muñoz, Martin Friis, Ermias Demessie
 
 ## Del 1: Förberedelse
 
@@ -44,13 +44,13 @@ Från `staging` med testdatan:
 
 ### Frågor till läraren
 
-- *(fyll i)*
+- Inga antecknade.
 
 ## Del 2: Efter reviewn
 
 ### Feedback
 
-- *(fyll i: lärarens feedback)*
+- Läraren följde upp hur appen gick: vi visade vad som var klart och vad som pågick och fick feedback på det. Inga särskilda ändringar kom från mötet.
 
 ### Ändringar i backloggen
 

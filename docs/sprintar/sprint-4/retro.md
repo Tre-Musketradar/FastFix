@@ -1,9 +1,9 @@
 # Retrospektiv: sprint 4
 
-> **Ifylld i efterhand (2026-12-03).** Underlaget är PR:er, issues och commits på GitHub och teamets egna anteckningar. Det som inte går att se där står som *(fyll i)*.
+> **Ifylld i efterhand (2026-12-03).** Underlaget är PR:er, issues och commits på GitHub och teamets egna anteckningar.
 
 **Datum:** måndag 2026-11-23 (Teams), direkt efter reviewn
-**Deltagare:** *(fyll i)*
+**Deltagare:** Jose Muñoz, Martin Friis, Ermias Demessie
 **Leds av:** Ermias Demessie (Scrum Master)
 
 Underlaget var avsnittet "Till retron" i [veckoplan.md](veckoplan.md).

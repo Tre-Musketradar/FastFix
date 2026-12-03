@@ -1,6 +1,6 @@
 # Daily standup: sprint 4
 
-> **Ifylld i efterhand (2026-12-03).** Underlaget är PR:er, issues och commits på GitHub och teamets egna anteckningar. Det som inte går att se där står som *(fyll i)*.
+> **Ifylld i efterhand (2026-12-03).** Underlaget är PR:er, issues och commits på GitHub och teamets egna anteckningar.
 
 Ingen logg fördes under sprinten. Tabellen bygger på det som syns på GitHub samma dag. Närvaro syns inte där och är inte ifylld.
 

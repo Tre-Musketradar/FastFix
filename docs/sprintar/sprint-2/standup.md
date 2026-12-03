@@ -5,10 +5,10 @@
   Närvaro: Ja / Nej / Sen / Distans.
 -->
 
-> **Ifylld i efterhand (2026-12-03).** Ingen logg fördes under sprinten. Raderna nedan bygger på det som syns på GitHub (commits, PR:er och issues) samma dag. Närvaron syns inte där och står därför som *(fyll i)*.
+> **Ifylld i efterhand (2026-12-03).** Ingen logg fördes under sprinten. Raderna nedan bygger på det som syns på GitHub (commits, PR:er och issues) samma dag. Standupen loggades inte tisdag–fredag, så närvaron är inte känd (–).
 
 **Scrum Master:** Ermias Demessie
-**Tid och plats:** *(fyll i)*
+**Tid och plats:** ingen fast tid antecknad
 
 ## Måndag 2026-11-02 (review, retro och planning)
 
@@ -22,20 +22,20 @@
 
 | Namn | Närvaro | Igår | Idag | Hinder |
 |---|---|---|---|---|
-| Jose | *(fyll i)* | Story 1 mergad | – | – |
-| Martin | *(fyll i)* | #11 backend | #11 | – |
-| Ermias | *(fyll i)* | #13 | #13 | – |
+| Jose | – | Story 1 mergad | – | – |
+| Martin | – | #11 backend | #11 | – |
+| Ermias | – | #13 | #13 | – |
 
 ## Onsdag 2026-11-04
 
 | Namn | Närvaro | Igår | Idag | Hinder |
 |---|---|---|---|---|
-| Jose | *(fyll i)* | – | – | – |
-| Martin | *(fyll i)* | #11 | #11 | – |
-| Ermias | *(fyll i)* | #13 | Ny commit på #13 (frontend och backend) | – |
+| Jose | – | – | – | – |
+| Martin | – | #11 | #11 | – |
+| Ermias | – | #13 | Ny commit på #13 (frontend och backend) | – |
 
 ## Torsdag 2026-11-05 och fredag 2026-11-06
 
-Inga commits eller PR:er från någon. *(fyll i: varför, t.ex. sjukdom eller andra kurser)*
+Inga commits eller PR:er från någon.
 
 I efterhand: grenen för #13 byggde på en gammal `staging`, utan `User`, `Role` och `SecurityConfig` från story 1. Det märktes först när PR #64 öppnades 2026-11-16.
