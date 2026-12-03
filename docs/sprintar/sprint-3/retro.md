@@ -20,7 +20,7 @@
 
 ## Vad gick mindre bra?
 
-- En hel sprint försvann. Det är nu två sprintar kvar för 12 av 14 Must-kort.
+- Nästan en hel sprint försvann. Det är nu två sprintar kvar för 12 av 14 Must-kort.
 - Planen var beroende av att alla kort gjordes i ordning (#11 → #12 → #13), så ingen kunde hoppa in.
 
 ## Åtgärder till nästa sprint

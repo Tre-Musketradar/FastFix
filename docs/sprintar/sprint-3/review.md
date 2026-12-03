@@ -11,7 +11,7 @@
 
 > Förvaltaren kan lägga till fastigheter och lägenheter, och hyresgäster kan kopplas till en lägenhet.
 
-**Uppnåddes sprintmålet?** Nej. Hela gruppen var sjuk.
+**Uppnåddes sprintmålet?** Nej. Hela gruppen var sjuk från tisdag–onsdag och resten av veckan.
 
 ### Blev klart
 

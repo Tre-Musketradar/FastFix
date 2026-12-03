@@ -54,7 +54,7 @@ Alla Markdown-dokument i repot, med datum då de lades till. Varje nytt dokument
 | 2026-12-03 | [reflektioner/Martin.md](reflektioner/Martin.md) | Martins individuella reflektion |
 | 2026-12-03 | [reflektioner/Jose.md](reflektioner/Jose.md) | Joses individuella reflektion |
 | 2026-12-03 | [sprintar/sprint-3/planning.md](sprintar/sprint-3/planning.md) | Sprint 3 (2026-11-09): samma kort som i sprint 2 (#11–#13). Ifylld i efterhand |
-| 2026-12-03 | [sprintar/sprint-3/standup.md](sprintar/sprint-3/standup.md) | Sprint 3: hela gruppen sjuk, inga standups. Det som syns på GitHub |
+| 2026-12-03 | [sprintar/sprint-3/standup.md](sprintar/sprint-3/standup.md) | Sprint 3: hela gruppen sjuk från tisdag–onsdag, inga standups. Det som syns på GitHub |
 | 2026-12-03 | [sprintar/sprint-3/review.md](sprintar/sprint-3/review.md) | Review 2026-11-16: inget klart, vad som hände med #11–#13 |
 | 2026-12-03 | [sprintar/sprint-3/retro.md](sprintar/sprint-3/retro.md) | Retro 2026-11-16: en förlorad sprint, åtgärder för att kunna jobba parallellt |
 | 2026-12-03 | [sprintar/sprint-4/planning.md](sprintar/sprint-4/planning.md) | Sprint 4 (2026-11-16): sprintmål, sju kort med ansvariga, risker. Ifylld i efterhand |

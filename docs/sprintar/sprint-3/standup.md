@@ -4,7 +4,7 @@
 
 **Scrum Master:** Ermias Demessie
 
-Hela gruppen var sjuk under sprinten, så inga standups hölls. Det enda som syns på GitHub:
+Måndagen 2026-11-09 hade vi review, retro och planning med läraren. Från tisdag–onsdag var hela gruppen sjuk resten av veckan, så inga standups hölls. Det enda som syns på GitHub:
 
 | Datum | Namn | Vad |
 |---|---|---|

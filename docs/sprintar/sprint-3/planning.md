@@ -15,7 +15,7 @@ Samma mål som sprint 2 utan story 1: korten från sprint 2 fortsätter.
 
 ## Kapacitet
 
-Hela gruppen var sjuk under sprinten. Nästan inget arbete blev gjort (se [standup.md](standup.md)).
+Alla var med på mötet med läraren på måndagen. Från tisdag–onsdag blev hela gruppen sjuk resten av veckan, så nästan inget arbete blev gjort (se [standup.md](standup.md)).
 
 ## Från förra retron
 
