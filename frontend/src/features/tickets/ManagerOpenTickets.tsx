@@ -1,13 +1,18 @@
 import { useQuery } from '@tanstack/react-query'
 import { Fragment, useMemo, useState } from 'react'
 import { StatusBadge } from '../../shared/StatusBadge'
-import type { TicketStatus } from '../../shared/types'
+import type { TicketCategory, TicketStatus } from '../../shared/types'
 import { ticketApi } from './ticketApi'
 import { AssignTechnicianForm } from './AssignTechnicianForm'
 import { CloseTicketButton } from './CloseTicketButton'
 import { TicketComments } from './TicketComments'
 import { TicketHistory } from './TicketHistory'
-import { categoryLabels, formatDate, priorityLabels } from './ticketLabels'
+import {
+  categoryLabels,
+  formatDate,
+  priorityLabels,
+  statusLabels,
+} from './ticketLabels'
 
 const summary: { status: TicketStatus; title: string }[] = [
   { status: 'NEW', title: 'Nya' },
@@ -22,6 +27,8 @@ const summary: { status: TicketStatus; title: string }[] = [
 export function ManagerOpenTickets({ userId }: { userId: number }) {
   const [search, setSearch] = useState('')
   const [propertyId, setPropertyId] = useState('all')
+  const [status, setStatus] = useState<TicketStatus | 'all'>('all')
+  const [category, setCategory] = useState<TicketCategory | 'all'>('all')
   const [assigningId, setAssigningId] = useState<number | null>(null)
   const [historyId, setHistoryId] = useState<number | null>(null)
 
@@ -50,6 +57,8 @@ export function ManagerOpenTickets({ userId }: { userId: number }) {
       if (propertyId !== 'all' && ticket.propertyId !== Number(propertyId)) {
         return false
       }
+      if (status !== 'all' && ticket.status !== status) return false
+      if (category !== 'all' && ticket.category !== category) return false
       if (!searchTerm) return true
       return [
         ticket.propertyName,
@@ -59,7 +68,14 @@ export function ManagerOpenTickets({ userId }: { userId: number }) {
         ticket.assignedTechnicianName ?? '',
       ].some((value) => value.toLocaleLowerCase('sv').includes(searchTerm))
     })
-  }, [allTickets, propertyId, search])
+  }, [allTickets, propertyId, status, category, search])
+
+  const resetFilters = () => {
+    setSearch('')
+    setPropertyId('all')
+    setStatus('all')
+    setCategory('all')
+  }
 
   if (tickets.isPending) {
     return <p className="text-slate-600">Laddar öppna ärenden…</p>
@@ -108,8 +124,8 @@ export function ManagerOpenTickets({ userId }: { userId: number }) {
         </p>
       ) : (
         <>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <div className="flex-1">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="flex-1 sm:min-w-56">
               <label htmlFor="manager-ticket-search" className="sr-only">
                 Sök ärenden
               </label>
@@ -140,12 +156,61 @@ export function ManagerOpenTickets({ userId }: { userId: number }) {
                 ))}
               </select>
             </div>
+            <div>
+              <label htmlFor="manager-status-filter" className="sr-only">
+                Filtrera status
+              </label>
+              <select
+                id="manager-status-filter"
+                value={status}
+                onChange={(event) =>
+                  setStatus(event.target.value as TicketStatus | 'all')
+                }
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 sm:w-44"
+              >
+                <option value="all">Alla statusar</option>
+                {summary.map((item) => (
+                  <option key={item.status} value={item.status}>
+                    {statusLabels[item.status]}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="manager-category-filter" className="sr-only">
+                Filtrera kategori
+              </label>
+              <select
+                id="manager-category-filter"
+                value={category}
+                onChange={(event) =>
+                  setCategory(event.target.value as TicketCategory | 'all')
+                }
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 sm:w-44"
+              >
+                <option value="all">Alla kategorier</option>
+                {(Object.keys(categoryLabels) as TicketCategory[]).map(
+                  (value) => (
+                    <option key={value} value={value}>
+                      {categoryLabels[value]}
+                    </option>
+                  ),
+                )}
+              </select>
+            </div>
           </div>
 
           {visibleTickets.length === 0 ? (
-            <p className="rounded-xl bg-white p-6 text-slate-600 shadow-sm">
-              Inga ärenden matchar sökningen.
-            </p>
+            <div className="flex flex-col items-start gap-3 rounded-xl bg-white p-6 shadow-sm">
+              <p className="text-slate-600">Inga ärenden matchar sökningen.</p>
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="text-sm font-semibold text-blue-700 hover:underline"
+              >
+                Rensa filter
+              </button>
+            </div>
           ) : (
             <div className="overflow-x-auto rounded-xl bg-white shadow-sm">
               <table className="w-full min-w-[760px] text-left text-sm">

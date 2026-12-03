@@ -151,6 +151,67 @@ describe('ManagerOpenTickets', () => {
     expect(screen.queryByText('Lampa trasig')).toBeNull()
   })
 
+  it('filtrerar på status och kategori', async () => {
+    resetManagerTickets([...tickets, resolved])
+    renderAs('MANAGER')
+    await screen.findByText('Kranen läcker')
+
+    fireEvent.change(screen.getByLabelText('Filtrera status'), {
+      target: { value: 'ASSIGNED' },
+    })
+    expect(screen.getByText('Lampa trasig')).toBeTruthy()
+    expect(screen.queryByText('Kranen läcker')).toBeNull()
+    expect(screen.queryByText('Element fixat')).toBeNull()
+
+    fireEvent.change(screen.getByLabelText('Filtrera status'), {
+      target: { value: 'all' },
+    })
+    fireEvent.change(screen.getByLabelText('Filtrera kategori'), {
+      target: { value: 'ELECTRICAL' },
+    })
+    expect(screen.getByText('Lampa trasig')).toBeTruthy()
+    expect(screen.getByText('Element fixat')).toBeTruthy()
+    expect(screen.queryByText('Kranen läcker')).toBeNull()
+  })
+
+  it('kombinerar filter och sökning i beskrivningen', async () => {
+    resetManagerTickets([...tickets, resolved])
+    renderAs('MANAGER')
+    await screen.findByText('Kranen läcker')
+
+    fireEvent.change(screen.getByLabelText('Filtrera kategori'), {
+      target: { value: 'ELECTRICAL' },
+    })
+    fireEvent.change(screen.getByLabelText('Sök ärenden'), {
+      target: { value: 'element' },
+    })
+    expect(screen.getByText('Element fixat')).toBeTruthy()
+    expect(screen.queryByText('Lampa trasig')).toBeNull()
+  })
+
+  it('visar meddelande när inget matchar och kan rensa filtren', async () => {
+    resetManagerTickets(tickets)
+    renderAs('MANAGER')
+    await screen.findByText('Kranen läcker')
+
+    fireEvent.change(screen.getByLabelText('Filtrera status'), {
+      target: { value: 'NEW' },
+    })
+    fireEvent.change(screen.getByLabelText('Filtrera kategori'), {
+      target: { value: 'ELECTRICAL' },
+    })
+    expect(screen.getByText('Inga ärenden matchar sökningen.')).toBeTruthy()
+    expect(screen.queryByRole('table')).toBeNull()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Rensa filter' }))
+    expect(screen.getByText('Kranen läcker')).toBeTruthy()
+    expect(screen.getByText('Lampa trasig')).toBeTruthy()
+    expect(screen.getByLabelText('Filtrera status')).toHaveProperty(
+      'value',
+      'all',
+    )
+  })
+
   it('visar tomt läge när det inte finns öppna ärenden', async () => {
     renderAs('MANAGER')
     expect(

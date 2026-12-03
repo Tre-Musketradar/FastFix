@@ -1,16 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { ticketApi } from './ticketApi'
-import { formatDateTime } from './ticketLabels'
-import type { TicketStatus } from '../../shared/types'
-
-const statusLabels: Record<TicketStatus, string> = {
-  NEW: 'Ny',
-  ASSIGNED: 'Tilldelad',
-  IN_PROGRESS: 'Pågår',
-  WAITING: 'Väntar',
-  RESOLVED: 'Åtgärdad',
-  CLOSED: 'Stängd',
-}
+import { formatDateTime, statusLabels } from './ticketLabels'
 
 /** Gemensam historik för hyresgästens, teknikerns och förvaltarens ärendevy. */
 export function TicketHistory({ ticketId }: { ticketId: number }) {
