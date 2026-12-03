@@ -6,6 +6,7 @@ import { PropertiesPage } from './features/properties/PropertiesPage'
 import { ApartmentsPage } from './features/properties/ApartmentsPage'
 import { TicketsPage } from './features/tickets/TicketsPage'
 import { AddTenant } from './features/tenants/AddTenant'
+import { TenantsPage } from './features/tenants/TenantsPage'
 import { Layout } from './shared/Layout'
 import { CreateTicketPage } from './features/tickets/CreateTicketPage'
 
@@ -26,6 +27,7 @@ export default function App() {
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/properties" element={<PropertiesPage />} />
         <Route path="/properties/:propertyId" element={<ApartmentsPage />} />
+        <Route path="/tenants" element={<TenantsPage />} />
         <Route path="/tenants/new" element={<AddTenant />} />
       </Route>
       <Route path="*" element={<Navigate to="/tickets" replace />} />

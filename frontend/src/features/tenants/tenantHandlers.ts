@@ -1,7 +1,12 @@
 // Låtsas-API (msw) för hyresgäster, samma kontrakt som TenantController. Används i testerna.
 import { http, HttpResponse } from 'msw'
 import { testUsers, tokenFor } from '../auth/authHandlers'
-import type { ApartmentSummary, CreateTenantRequest } from './TenantApi'
+import type {
+  ApartmentSummary,
+  CreateTenantRequest,
+  TenantListItem,
+  UpdateTenantRequest,
+} from './TenantApi'
 
 let available: ApartmentSummary[] = []
 let tenantApartment: ApartmentSummary | null = null
@@ -18,6 +23,26 @@ export function resetTenants(
   takenEmails.clear()
   testUsers.forEach((user) => takenEmails.add(user.email))
 }
+
+let tenantList: TenantListItem[] = []
+let withHistory = new Set<number>()
+
+/**
+ * #95: förvaltarens tabell. `history` = hyresgäster med ärenden eller kommentarer
+ * (kan inte tas bort). Lediga lägenheter att flytta till kommer från resetTenants.
+ */
+export function resetTenantList(
+  list: TenantListItem[] = [],
+  history: number[] = [],
+) {
+  tenantList = list.map((tenant) => ({ ...tenant }))
+  withHistory = new Set(history)
+}
+
+const notFound = (message: string) =>
+  HttpResponse.json({ message }, { status: 404 })
+const conflict = (message: string) =>
+  HttpResponse.json({ message }, { status: 409 })
 
 const userFrom = (request: Request, role: string) =>
   testUsers.find(
@@ -56,7 +81,12 @@ export const tenantHandlers = [
     takenEmails.add(email)
     available = available.filter((a) => a.id !== apartment.id)
     return HttpResponse.json(
-      { id: nextId++, name: body.name, email, apartmentId: apartment.id },
+      {
+        id: nextId++,
+        name: `${body.firstName} ${body.lastName}`,
+        email,
+        apartmentId: apartment.id,
+      },
       { status: 201 },
     )
   }),
@@ -72,5 +102,72 @@ export const tenantHandlers = [
       )
     }
     return HttpResponse.json(tenantApartment)
+  }),
+
+  http.get('/api/tenants', ({ request }) => {
+    if (!userFrom(request, 'MANAGER')) {
+      return new HttpResponse(null, { status: 403 })
+    }
+    return HttpResponse.json(tenantList)
+  }),
+
+  http.put('/api/tenants/:id', async ({ request, params }) => {
+    if (!userFrom(request, 'MANAGER')) {
+      return new HttpResponse(null, { status: 403 })
+    }
+    const tenant = tenantList.find((t) => t.id === Number(params.id))
+    if (!tenant) return notFound('Hyresgästen hittades inte.')
+    const body = (await request.json()) as UpdateTenantRequest
+    const email = body.email.trim().toLowerCase()
+    if (tenantList.some((t) => t.id !== tenant.id && t.email === email)) {
+      return conflict('E-postadressen används redan.')
+    }
+
+    if (body.apartmentId !== tenant.apartmentId) {
+      const target =
+        body.apartmentId === null
+          ? null
+          : available.find((a) => a.id === body.apartmentId)
+      if (body.apartmentId !== null && !target) {
+        return conflict('Lägenheten har redan en hyresgäst.')
+      }
+      // Den gamla lägenheten blir ledig.
+      if (tenant.apartmentId !== null) {
+        available.push({
+          id: tenant.apartmentId,
+          propertyName: tenant.propertyName ?? '',
+          propertyAddress: '',
+          number: tenant.apartmentNumber ?? '',
+          floor: null,
+        })
+      }
+      available = available.filter((a) => a.id !== target?.id)
+      tenant.apartmentId = target?.id ?? null
+      tenant.apartmentNumber = target?.number ?? null
+      tenant.propertyName = target?.propertyName ?? null
+      tenant.propertyId = target ? tenant.propertyId : null
+    }
+
+    tenant.firstName = body.firstName.trim()
+    tenant.lastName = body.lastName.trim()
+    tenant.name = `${tenant.firstName} ${tenant.lastName}`
+    tenant.email = email
+    tenant.phone = body.phone?.trim() || null
+    return HttpResponse.json(tenant)
+  }),
+
+  http.delete('/api/tenants/:id', ({ request, params }) => {
+    if (!userFrom(request, 'MANAGER')) {
+      return new HttpResponse(null, { status: 403 })
+    }
+    const tenant = tenantList.find((t) => t.id === Number(params.id))
+    if (!tenant) return notFound('Hyresgästen hittades inte.')
+    if (withHistory.has(tenant.id)) {
+      return conflict(
+        'Hyresgästen har ärenden eller kommentarer och kan inte tas bort.',
+      )
+    }
+    tenantList = tenantList.filter((t) => t.id !== tenant.id)
+    return new HttpResponse(null, { status: 204 })
   }),
 ]

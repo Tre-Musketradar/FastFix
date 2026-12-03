@@ -85,7 +85,8 @@ function fillIn(values: Record<string, string>) {
 }
 
 const valid = {
-  Namn: 'Test Testsson',
+  Förnamn: 'Test',
+  Efternamn: 'Testsson',
   'E-post': 'test@example.com',
   Lösenord: 'hemligt123',
   'Repetera lösenord': 'hemligt123',
@@ -124,7 +125,9 @@ describe('AddTenant', () => {
     await waitFor(() =>
       expect(within(select).getAllByRole('option')).toHaveLength(2),
     )
-    expect((screen.getByLabelText('Namn') as HTMLInputElement).value).toBe('')
+    expect((screen.getByLabelText('Förnamn') as HTMLInputElement).value).toBe(
+      '',
+    )
   })
 
   it('skickar valfritt telefonnummer när hyresgäst registreras', async () => {
@@ -170,7 +173,8 @@ describe('AddTenant', () => {
     fillIn({ Lösenord: 'hemligt123', 'Repetera lösenord': 'annat123' })
     fireEvent.click(screen.getByRole('button', { name: 'Lägg till hyresgäst' }))
 
-    expect(await screen.findByText('Namn måste anges')).toBeTruthy()
+    expect(await screen.findByText('Förnamn måste anges')).toBeTruthy()
+    expect(screen.getByText('Efternamn måste anges')).toBeTruthy()
     expect(screen.getByText('E-post är obligatoriskt')).toBeTruthy()
     expect(screen.getByText('Lösenorden matchar inte')).toBeTruthy()
     expect(screen.getByText('Välj en lägenhet')).toBeTruthy()
