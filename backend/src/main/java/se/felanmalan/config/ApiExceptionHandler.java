@@ -27,4 +27,3 @@ public class ApiExceptionHandler {
         return ResponseEntity.status(ex.getStatusCode()).body(Map.of("message", message));
     }
 }
-

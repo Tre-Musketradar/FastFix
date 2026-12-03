@@ -64,20 +64,19 @@ async function fillForm({ masterKey = true }: { masterKey?: boolean } = {}) {
   if (masterKey) fireEvent.click(screen.getByRole('radio', { name: 'Ja' }))
 }
 
-
-    function renderAs(role: string, path: string) {
-      const user = testUsers.find((u) => u.role === role)!
-      tokenStorage.set(tokenFor(user))
-      render(
-        <QueryClientProvider client={new QueryClient()}>
-          <MemoryRouter initialEntries={[path]}>
-            <AuthProvider>
-              <App />
-            </AuthProvider>
-          </MemoryRouter>
-        </QueryClientProvider>,
-      )
-    }
+function renderAs(role: string, path: string) {
+  const user = testUsers.find((u) => u.role === role)!
+  tokenStorage.set(tokenFor(user))
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <MemoryRouter initialEntries={[path]}>
+        <AuthProvider>
+          <App />
+        </AuthProvider>
+      </MemoryRouter>
+    </QueryClientProvider>,
+  )
+}
 
 describe('CreateTicket', () => {
   it('visar felmeddelanden när formuläret skickas tomt', async () => {
@@ -117,17 +116,12 @@ describe('CreateTicket', () => {
     renderAs('MANAGER', '/tickets/new')
 
     expect(await screen.findByText('Öppna ärenden')).toBeTruthy()
-    expect(
-      screen.queryByRole('heading', { name: 'Ny felanmälan' }),
-    ).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Ny felanmälan' })).toBeNull()
   })
 
   it('visar ett fel när servern svarar med 500', async () => {
     server.use(
-      http.post(
-        '/api/tickets',
-        () => new HttpResponse(null, { status: 500 }),
-      ),
+      http.post('/api/tickets', () => new HttpResponse(null, { status: 500 })),
     )
     renderAs('TENANT', '/tickets/new')
 

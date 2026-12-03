@@ -63,7 +63,7 @@ class TenantTicketControllerTests {
                 .andExpect(jsonPath("$.priority").value("NORMAL"));
     }
 
-        @Test
+    @Test
     void createdTicketWritesInitialStatusHistoryRow() throws Exception {
         User manager = newUser("Testförvaltare", "MANAGER");
         User tenant = newUser("Testhyresgäst", "TENANT");

@@ -102,7 +102,6 @@ export type CreateTicketInput = {
   masterKeyAllowed: boolean
 }
 
-
 // En kommentar på ett ärende (story 14), samma fält som TicketComment i backend.
 export type TicketComment = {
   id: number
@@ -141,7 +140,7 @@ export const ticketApi = {
     apiFetch<TicketStatusResponse>(`/api/tickets/${ticketId}/close`, {
       method: 'PATCH',
     }),
-    create: (data: CreateTicketInput) =>
+  create: (data: CreateTicketInput) =>
     apiFetch<TenantTicket>('/api/tickets', {
       method: 'POST',
       body: JSON.stringify(data),

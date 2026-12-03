@@ -10,7 +10,14 @@ import type { TicketCategory } from '../../shared/types'
 
 const schema = z.object({
   category: z.enum(
-    ['PLUMBING', 'ELECTRICAL', 'VENTILATION', 'APPLIANCES', 'LOCKS_DOORS', 'OTHER'],
+    [
+      'PLUMBING',
+      'ELECTRICAL',
+      'VENTILATION',
+      'APPLIANCES',
+      'LOCKS_DOORS',
+      'OTHER',
+    ],
     { error: 'Välj en kategori' },
   ),
   room: z.string().trim().min(1, 'Ange rum').max(50, 'Högst 50 tecken'),
@@ -35,7 +42,8 @@ export function CreateTicketPage() {
 
   const createTicket = useMutation({
     mutationFn: (values: FormValues) =>
-      ticketApi.create({ // hämtar metoden från api:et
+      ticketApi.create({
+        // hämtar metoden från api:et
         category: values.category as TicketCategory,
         room: values.room,
         description: values.description,
@@ -49,8 +57,8 @@ export function CreateTicketPage() {
 
   // Hooks måste anropas före detta villkor.
   if (user?.role !== 'TENANT') {
-  return <Navigate to="/tickets" replace />
-}
+    return <Navigate to="/tickets" replace />
+  }
 
   return (
     <form
@@ -64,7 +72,12 @@ export function CreateTicketPage() {
         <label htmlFor="category" className="text-sm font-medium text-gray-700">
           Kategori
         </label>
-        <select id="category" defaultValue="" {...register('category')} className="rounded-md border border-gray-300 px-3 py-2">
+        <select
+          id="category"
+          defaultValue=""
+          {...register('category')}
+          className="rounded-md border border-gray-300 px-3 py-2"
+        >
           <option value="" disabled>
             Välj kategori
           </option>
@@ -77,7 +90,9 @@ export function CreateTicketPage() {
           )}
         </select>
         {errors.category && (
-          <p role="alert" className="text-sm text-red-600">{errors.category.message}</p>
+          <p role="alert" className="text-sm text-red-600">
+            {errors.category.message}
+          </p>
         )}
       </div>
 
@@ -85,19 +100,37 @@ export function CreateTicketPage() {
         <label htmlFor="room" className="text-sm font-medium text-gray-700">
           Rum
         </label>
-        <input id="room" type="text" maxLength={50} {...register('room')} className="rounded-md border border-gray-300 px-3 py-2" />
+        <input
+          id="room"
+          type="text"
+          maxLength={50}
+          {...register('room')}
+          className="rounded-md border border-gray-300 px-3 py-2"
+        />
         {errors.room && (
-          <p role="alert" className="text-sm text-red-600">{errors.room.message}</p>
+          <p role="alert" className="text-sm text-red-600">
+            {errors.room.message}
+          </p>
         )}
       </div>
 
       <div className="flex flex-col gap-1">
-        <label htmlFor="description" className="text-sm font-medium text-gray-700">
+        <label
+          htmlFor="description"
+          className="text-sm font-medium text-gray-700"
+        >
           Beskrivning
         </label>
-        <textarea id="description" rows={4} {...register('description')} className="rounded-md border border-gray-300 px-3 py-2" />
+        <textarea
+          id="description"
+          rows={4}
+          {...register('description')}
+          className="rounded-md border border-gray-300 px-3 py-2"
+        />
         {errors.description && (
-          <p role="alert" className="text-sm text-red-600">{errors.description.message}</p>
+          <p role="alert" className="text-sm text-red-600">
+            {errors.description.message}
+          </p>
         )}
       </div>
 
@@ -114,7 +147,9 @@ export function CreateTicketPage() {
           Nej
         </label>
         {errors.masterKeyAllowed && (
-          <p role="alert" className="text-sm text-red-600">{errors.masterKeyAllowed.message}</p>
+          <p role="alert" className="text-sm text-red-600">
+            {errors.masterKeyAllowed.message}
+          </p>
         )}
       </fieldset>
 
