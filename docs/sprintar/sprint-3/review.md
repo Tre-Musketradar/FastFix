@@ -37,7 +37,7 @@ Inget nytt att visa från `main`.
 
 ### Feedback
 
-- Läraren följde upp hur appen gick. Vi hade inget nytt att visa efter sjukveckan och berättade hur vi skulle ta igen det.
+- Läraren följde upp hur appen gick. Vi hade inget nytt att visa efter sjukveckan.
 
 ### Ändringar i backloggen
 
