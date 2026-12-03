@@ -85,7 +85,7 @@ class TenantControllerTests {
     void managerCanSetOptionalPhoneWhenCreatingTenant() throws Exception {
         String email = UUID.randomUUID() + "@example.test";
         String body = """
-                {"name":"Ny hyresgäst","email":"%s","password":"hemligt123",
+                {"firstName":"Ny","lastName":"Hyresgäst","email":"%s","password":"hemligt123",
                  "apartmentId":%d,"phone":" 070-999 88 77 "}
                 """.formatted(email, free.getId());
         create(manager, body).andExpect(status().isCreated());
@@ -95,10 +95,10 @@ class TenantControllerTests {
 
     @Test
     void conflictsExplainWhatIsWrong() throws Exception {
-        create(manager, body("Ny", existingTenant.getEmail(), free.getId()))
+        create(manager, body("Ny Hyresgäst", existingTenant.getEmail(), free.getId()))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.message").value("E-postadressen används redan."));
-        create(manager, body("Ny", UUID.randomUUID() + "@example.test", occupied.getId()))
+        create(manager, body("Ny Hyresgäst", UUID.randomUUID() + "@example.test", occupied.getId()))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.message").value("Lägenheten har redan en hyresgäst."));
         assertThat(jdbc.queryForObject("select tenant_id from apartments where id = ?", Long.class, free.getId()))
@@ -111,7 +111,7 @@ class TenantControllerTests {
         Apartment other = apartments.saveAndFlush(
                 new Apartment(newProperty(otherManager, "Annans", "Annangatan 2").getId(), "2001", 2));
 
-        create(manager, body("Ny", UUID.randomUUID() + "@example.test", other.getId()))
+        create(manager, body("Ny Hyresgäst", UUID.randomUUID() + "@example.test", other.getId()))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.message").value("Lägenheten hittades inte."));
     }
@@ -119,12 +119,12 @@ class TenantControllerTests {
     @Test
     void missingFieldsAreBadRequest() throws Exception {
         create(manager, "{}").andExpect(status().isBadRequest());
-        create(manager, body("Ny", "inte-en-adress", free.getId())).andExpect(status().isBadRequest());
+        create(manager, body("Ny Hyresgäst", "inte-en-adress", free.getId())).andExpect(status().isBadRequest());
     }
 
     @Test
     void onlyManagersCanAddTenants() throws Exception {
-        String body = body("Ny", UUID.randomUUID() + "@example.test", free.getId());
+        String body = body("Ny Hyresgäst", UUID.randomUUID() + "@example.test", free.getId());
         create(existingTenant, body).andExpect(status().isForbidden());
         create(newUser("Testtekniker", "TECHNICIAN"), body).andExpect(status().isForbidden());
         mvc.perform(post("/api/tenants").contentType(MediaType.APPLICATION_JSON).content(body))
@@ -164,10 +164,13 @@ class TenantControllerTests {
                 .content(body));
     }
 
+    // Namnet delas vid första mellanslaget i förnamn och efternamn.
     private static String body(String name, String email, Long apartmentId) {
+        String first = name.contains(" ") ? name.substring(0, name.indexOf(' ')) : name;
+        String last = name.contains(" ") ? name.substring(name.indexOf(' ') + 1) : "";
         return """
-                {"name":"%s","email":"%s","password":"hemligt123","apartmentId":%d}
-                """.formatted(name, email, apartmentId);
+                {"firstName":"%s","lastName":"%s","email":"%s","password":"hemligt123","apartmentId":%d}
+                """.formatted(first, last, email, apartmentId);
     }
 
     private String bearer(User user) {

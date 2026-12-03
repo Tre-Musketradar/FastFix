@@ -52,6 +52,10 @@ UPDATE users SET phone = CASE id
 END
 WHERE role = 'TENANT';
 
+-- #95: förnamn och efternamn (V5). Alla namn här är "Förnamn Efternamn".
+UPDATE users SET first_name = split_part(name, ' ', 1),
+                 last_name  = substring(name FROM position(' ' IN name) + 1);
+
 -- Fastigheter (owner_id = förvaltaren)
 INSERT INTO properties (id, name, address, owner_id) VALUES
     (1, 'Solrosen', 'Solrosvägen 12, 123 45 Stockholm', 1),

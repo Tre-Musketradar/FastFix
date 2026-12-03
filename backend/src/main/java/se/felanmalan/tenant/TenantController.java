@@ -8,9 +8,14 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -25,9 +30,33 @@ import se.felanmalan.property.ApartmentSummary;
 public class TenantController {
 
     private final TenantService tenantService;
+    private final TenantManagementService management;
 
-    public TenantController(TenantService tenantService) {
+    public TenantController(TenantService tenantService, TenantManagementService management) {
         this.tenantService = tenantService;
+        this.management = management;
+    }
+
+    // #95: alla hyresgäster i förvaltarens fastigheter och de utan lägenhet.
+    @GetMapping
+    @PreAuthorize("hasRole('MANAGER')")
+    public List<TenantListItem> listTenants(@AuthenticationPrincipal Jwt jwt) {
+        return management.list(Long.valueOf(jwt.getSubject()));
+    }
+
+    @PutMapping("/{tenantId}")
+    @PreAuthorize("hasRole('MANAGER')")
+    public TenantListItem updateTenant(@PathVariable Long tenantId,
+                                       @Valid @RequestBody UpdateTenantRequest request,
+                                       @AuthenticationPrincipal Jwt jwt) {
+        return management.update(tenantId, request, Long.valueOf(jwt.getSubject()));
+    }
+
+    @DeleteMapping("/{tenantId}")
+    @PreAuthorize("hasRole('MANAGER')")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteTenant(@PathVariable Long tenantId, @AuthenticationPrincipal Jwt jwt) {
+        management.delete(tenantId, Long.valueOf(jwt.getSubject()));
     }
 
     @PostMapping
@@ -56,5 +85,15 @@ public class TenantController {
     ResponseEntity<MessageResponse> handle(ResponseStatusException exception) {
         return ResponseEntity.status(exception.getStatusCode())
                 .body(new MessageResponse(exception.getReason()));
+    }
+
+    // Valideringsfel: visa meddelandet från första fältet, t.ex. "Förnamn måste anges".
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    ResponseEntity<MessageResponse> invalid(MethodArgumentNotValidException exception) {
+        String message = exception.getBindingResult().getFieldErrors().stream()
+                .findFirst()
+                .map(FieldError::getDefaultMessage)
+                .orElse("Ogiltiga uppgifter.");
+        return ResponseEntity.badRequest().body(new MessageResponse(message));
     }
 }

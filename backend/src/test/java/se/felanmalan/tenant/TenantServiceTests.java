@@ -56,7 +56,7 @@ class TenantServiceTests {
         when(apartments.saveAndFlush(any(Apartment.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         TenantResponse response = service.createTenant(
-                new CreateTenantRequest(" Anna Andersson ", " Anna@Example.com ", "hemligt123", 5L), 1L);
+                new CreateTenantRequest(" Anna ", " Andersson ", " Anna@Example.com ", "hemligt123", 5L), 1L);
 
         ArgumentCaptor<User> captor = ArgumentCaptor.forClass(User.class);
         verify(users).saveAndFlush(captor.capture());
@@ -75,7 +75,7 @@ class TenantServiceTests {
                 .thenReturn(Optional.of(user(3L, "Befintlig", "anna@example.com")));
 
         assertThatThrownBy(() -> service.createTenant(
-                new CreateTenantRequest("Anna", "anna@example.com", "hemligt123", 5L), 1L))
+                new CreateTenantRequest("Anna", "Andersson", "anna@example.com", "hemligt123", 5L), 1L))
                 .isInstanceOfSatisfying(ResponseStatusException.class,
                         exception -> assertThat(exception.getStatusCode()).isEqualTo(HttpStatus.CONFLICT));
         verify(users, never()).saveAndFlush(any());
@@ -90,7 +90,7 @@ class TenantServiceTests {
         when(users.saveAndFlush(any(User.class))).thenThrow(new DataIntegrityViolationException("duplicate"));
 
         assertThatThrownBy(() -> service.createTenant(
-                new CreateTenantRequest("Anna", "anna@example.com", "hemligt123", 5L), 1L))
+                new CreateTenantRequest("Anna", "Andersson", "anna@example.com", "hemligt123", 5L), 1L))
                 .isInstanceOfSatisfying(ResponseStatusException.class,
                         exception -> assertThat(exception.getStatusCode()).isEqualTo(HttpStatus.CONFLICT));
         verify(apartments, never()).saveAndFlush(any());
@@ -102,7 +102,7 @@ class TenantServiceTests {
         when(apartments.findById(5L)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> service.createTenant(
-                new CreateTenantRequest("Anna", "anna@example.com", "hemligt123", 5L), 1L))
+                new CreateTenantRequest("Anna", "Andersson", "anna@example.com", "hemligt123", 5L), 1L))
                 .isInstanceOfSatisfying(ResponseStatusException.class,
                         exception -> assertThat(exception.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND));
         verify(users, never()).saveAndFlush(any());
@@ -117,7 +117,7 @@ class TenantServiceTests {
         when(properties.existsByIdAndOwnerId(10L, 2L)).thenReturn(false);
 
         assertThatThrownBy(() -> service.createTenant(
-                new CreateTenantRequest("Anna", "anna@example.com", "hemligt123", 5L), 2L))
+                new CreateTenantRequest("Anna", "Andersson", "anna@example.com", "hemligt123", 5L), 2L))
                 .isInstanceOfSatisfying(ResponseStatusException.class,
                         exception -> assertThat(exception.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND));
         verify(users, never()).saveAndFlush(any());
@@ -133,7 +133,7 @@ class TenantServiceTests {
         when(properties.existsByIdAndOwnerId(10L, 1L)).thenReturn(true);
 
         assertThatThrownBy(() -> service.createTenant(
-                new CreateTenantRequest("Anna", "anna@example.com", "hemligt123", 5L), 1L))
+                new CreateTenantRequest("Anna", "Andersson", "anna@example.com", "hemligt123", 5L), 1L))
                 .isInstanceOfSatisfying(ResponseStatusException.class,
                         exception -> assertThat(exception.getStatusCode()).isEqualTo(HttpStatus.CONFLICT));
         verify(users, never()).saveAndFlush(any());

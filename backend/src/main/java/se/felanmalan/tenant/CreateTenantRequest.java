@@ -6,9 +6,13 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public record CreateTenantRequest(
-        @NotBlank(message = "Namn måste anges")
-        @Size(max = 100, message = "Namnet får vara högst 100 tecken")
-        String name,
+        @NotBlank(message = "Förnamn måste anges")
+        @Size(max = 50, message = "Förnamnet får vara högst 50 tecken")
+        String firstName,
+
+        @NotBlank(message = "Efternamn måste anges")
+        @Size(max = 50, message = "Efternamnet får vara högst 50 tecken")
+        String lastName,
 
         @NotBlank(message = "E-postadress måste anges")
         @Email(message = "Ogiltig e-postadress")
@@ -24,8 +28,9 @@ public record CreateTenantRequest(
         @Size(max = 40, message = "Telefonnumret får vara högst 40 tecken")
         String phone
 ) {
-    // Behåll kompatibilitet med befintliga tester och anrop utan telefonnummer.
-    public CreateTenantRequest(String name, String email, String password, Long apartmentId) {
-        this(name, email, password, apartmentId, null);
+    // Utan telefonnummer, som i de flesta testerna.
+    public CreateTenantRequest(String firstName, String lastName, String email, String password,
+                               Long apartmentId) {
+        this(firstName, lastName, email, password, apartmentId, null);
     }
 }
