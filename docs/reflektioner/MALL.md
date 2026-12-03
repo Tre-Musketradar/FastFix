@@ -16,12 +16,15 @@
   Tips: skriv stödord efter varje retro under kursen. Då har du material när det är dags att skriva.
 -->
 
-**Namn:**
-**Grupp:**
-**Projekt:**
+**Namn: Ermias Demessie**
+
+**Grupp: Tre Musketrådarna**
+
+**Projekt: Felanmälan/Fastfix**
 
 ## 1. Mitt bidrag
 
+Lägga till hyresgäster issue, Lägga till ärenden, frontend och backend, mina främsta bidrag. Desa var issues #13,14,15. Min framgång hade varit längre men jag hade problem med att hitta en ersättning för datorn som kunde göra jobbet. Resten av tiden försökte jag vara scrum master men hur det gick går jag igenom i nästa punkt. 
 <!--
   Vad har du byggt, granskat och ansvarat för? Länka till dina viktigaste pull requests och issues.
   Vilka roller har du haft (Product Owner, Scrum Master, Developer) och under vilka sprintar?
@@ -31,6 +34,7 @@
 
 ## 2. Att arbeta agilt
 
+Inte felfritt men funkade, blandannat i plannering och genomföring av issues. Daily standups var framförallt svåra att få gjorda. Vi delar inte kontorsutrymme eller schema vilket gör det särskilt svårt att vara konsistent. Men vi kompenserade oftast med textmeddelande för att ge avvisering eller be om hjälp, så kommunikation fanns fortfarande.
 <!--
   Lärandemål 1.
   Hur har ni arbetat enligt Scrum i praktiken? Vad fungerade, och vad anpassade ni?
@@ -41,6 +45,7 @@
 
 ## 3. Planering
 
+Stark start. Nästan hela blev gjort, i bra takt och ordning. Issues skapade enligt nödvändighet. Det fanns en tidig debatt om att lägga till fler issues ifall vi riskerade göra för litet, men vi till slut höll med om att det var viktigare att ta tag i backloggen som redan existerade innan vi lagg til något nytt, vilket visade sig vara ett förnuftigt beslut när det sedan visades sig att all denna tiden var ungefärt tillräckligt för att avsluta projekten och att vidare ärenden var inte nödvändiga
 <!--
   Lärandemål 2.
   Hur har ni använt MVP, user stories, acceptanskriterier och estimering?
@@ -52,6 +57,7 @@
 
 ## 4. Kvalitet och samarbete i teamet
 
+Sammanhållning var solid, alla höll till sina hörn men var kristallklar med vad man gjorde och hur. DoD blev en regelbunden mönster vi följde och var bokstavligen spärrad om inte alla stegen följdes. Under momentet när frågan hängde om varken vi skulle ta in fler medlemmar så blev det lite förvrängt i gruppen för att extra plannering var krävd för att ta in de, men vi hade tillräckligt med sammanhållning i gruppen att debatten inte blev för tuff och vi var redo att välkomna de även om det inte blev så till slut.
 <!--
   Lärandemål 3.
   Hur har gruppkontraktet och Definition of Done påverkat ert arbete?
@@ -63,6 +69,7 @@
 
 ## 5. Git och kodgranskning
 
+Vi använde en kombination av github actions för lint checks och tester, och även personlig granskning av varandras kod när PR:er öppnades. Ingen fick merga kod till staging förens en kamrat hade kollat igenom, och vid slutet av veckan så bedöms staging om den är bra nog att mergas intill main. Det hände ett par gånger för mig att koden blev avvisad och felpunkter pekades ut som behövdes rätta till. Det var inte ofta men vi hade merge-konflikter också, vi oftast granskade dom tillsammans och kom till en kompromiss
 <!--
   Lärandemål 4 och 6.
   Hur har ni arbetat med branches, pull requests och kodgranskning?
@@ -74,6 +81,7 @@
 
 ## 6. AI i arbetet
 
+Influensen av AI är lätt att se i några delar av projektet. Den var användbar för att summera projektet som helhet och varenda komponent, hook och dependency. En jobb vi tekniskt sett kunde gjort själva men relativt sett så var det inte värt tiden att skriva för hand- fast även dom tog alla tid att kolla igenom för att vi ville vara på samma våglängd och godkänna. Den var även användbar för boilerplate kod som vi senare finslipa för att alla delar skulle funka gemensamt. Ett större projekt med större stack upplysste hur sårbar den kunde bli, vilket i sin tur betydde att även AIs bidrag kunde göra något värre av misstag. Därför var eftergranskning viktigt.
 <!--
   Hur har du använt AI-verktyg under projektet: i kod, planering, kodgranskning eller dokumentation?
   Ge minst ett exempel där AI hjälpte och ett där du fick rätta eller välja bort det AI föreslog.
@@ -84,6 +92,7 @@
 
 ## 7. Vad jag tar med mig
 
+Jag uppskattar hur mycket nytt teknik som vi tog med i projektet, för även när dom var svår att klura ut så vet jag säkert att det kommer bli användbart i framtiden och jobben jag siktar på. Hur docker fungerar, postgre, nya react hooks är dom som står ut mest av allt. Vad som än gör mig en mer kunnig utvecklare kommer bara att hjälpa mig.
 <!--
   Lärandemål 7.
   Vad skulle du göra likadant i nästa projekt? Vad skulle du göra annorlunda?
