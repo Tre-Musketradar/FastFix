@@ -44,12 +44,10 @@ public class TicketController {
     }
 
     @PostMapping
-@ResponseStatus(HttpStatus.CREATED)
-@PreAuthorize("hasRole('TENANT')")
-public TenantTicketResponse createTicket(@AuthenticationPrincipal Jwt jwt,
-        @Valid @RequestBody CreateTicketRequest request) {
-    return ticketService.createTicket(Long.valueOf(jwt.getSubject()), request);
-}
-
-
+    @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('TENANT')")
+    public TenantTicketResponse createTicket(@AuthenticationPrincipal Jwt jwt,
+            @Valid @RequestBody CreateTicketRequest request) {
+        return ticketService.createTicket(Long.valueOf(jwt.getSubject()), request);
+    }
 }

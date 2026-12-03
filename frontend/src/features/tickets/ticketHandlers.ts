@@ -12,7 +12,6 @@ import type {
   TicketHistoryEntry,
 } from './ticketApi'
 
-
 let tickets: Ticket[] = []
 let managerTickets: ManagerOpenTicket[] = []
 let technicianTickets: TechnicianTicket[] = []
@@ -56,7 +55,6 @@ export function resetTicketHistories(
     Object.entries(start).map(([id, entries]) => [id, [...entries]]),
   )
 }
-
 
 function recordHistory(
   ticketId: number,
@@ -283,7 +281,7 @@ export const ticketHandlers = [
     if (!tenant) return new HttpResponse(null, { status: 403 })
     return HttpResponse.json(tickets)
   }),
-    http.post('/api/tickets', async ({ request }) => {
+  http.post('/api/tickets', async ({ request }) => {
     const tenant = testUsers.find(
       (u) =>
         u.role === 'TENANT' &&
