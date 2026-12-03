@@ -5,10 +5,10 @@
   Närvaro: Ja / Nej / Sen / Distans.
 -->
 
-> **Ifylld i efterhand (2026-12-03).** Ingen logg fördes under sprinten. Raderna nedan bygger på det som syns på GitHub (commits, PR:er och issues) samma dag. Standupen loggades inte tisdag–fredag, så närvaron är inte känd (–).
+> **Ifylld i efterhand (2026-12-03).** Ingen logg fördes under sprinten. Raderna nedan bygger på det som syns på GitHub (commits, PR:er och issues) samma dag. Mötena tisdag–fredag loggades inte, så det framgår inte vilka dagar vi träffades (–).
 
 **Scrum Master:** Ermias Demessie
-**Tid och plats:** ingen fast tid antecknad
+**Tid och plats:** ingen fast tid. Utöver måndagens möte med läraren hade vi möten 2–3 gånger i veckan, där vi gick igenom läget som en standup. Övriga dagar jobbade var och en på egen hand.
 
 ## Måndag 2026-11-02 (review, retro och planning)
 

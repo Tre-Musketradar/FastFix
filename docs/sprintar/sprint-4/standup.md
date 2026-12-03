@@ -2,9 +2,10 @@
 
 > **Ifylld i efterhand (2026-12-03).** Underlaget är PR:er, issues och commits på GitHub och teamets egna anteckningar.
 
-Ingen logg fördes under sprinten. Tabellen bygger på det som syns på GitHub samma dag. Närvaro syns inte där och är inte ifylld.
+Ingen logg fördes under sprinten. Tabellen bygger på det som syns på GitHub samma dag. Det framgår inte vilka dagar vi hade möte, så närvaro är inte ifylld.
 
 **Scrum Master:** Ermias Demessie
+**Tid och plats:** ingen fast tid. Utöver måndagens möte med läraren hade vi möten 2–3 gånger i veckan, där vi gick igenom läget som en standup. Övriga dagar jobbade var och en på egen hand.
 
 | Dag | Jose | Martin | Ermias | Hinder |
 |---|---|---|---|---|
