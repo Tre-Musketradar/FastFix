@@ -3,12 +3,15 @@ import { http, HttpResponse } from 'msw'
 import { testUsers, tokenFor } from '../auth/authHandlers'
 import { ownsTestProperty } from '../properties/propertyHandlers'
 import type {
+  CreateTicketInput,
   ManagerOpenTicket,
   TechnicianTicket,
+  TenantTicket,
   Ticket,
   TicketComment,
   TicketHistoryEntry,
 } from './ticketApi'
+
 
 let tickets: Ticket[] = []
 let managerTickets: ManagerOpenTicket[] = []
@@ -53,6 +56,7 @@ export function resetTicketHistories(
     Object.entries(start).map(([id, entries]) => [id, [...entries]]),
   )
 }
+
 
 function recordHistory(
   ticketId: number,
@@ -278,5 +282,28 @@ export const ticketHandlers = [
     )
     if (!tenant) return new HttpResponse(null, { status: 403 })
     return HttpResponse.json(tickets)
+  }),
+    http.post('/api/tickets', async ({ request }) => {
+    const tenant = testUsers.find(
+      (u) =>
+        u.role === 'TENANT' &&
+        request.headers.get('Authorization') === `Bearer ${tokenFor(u)}`,
+    )
+    if (!tenant) return new HttpResponse(null, { status: 403 })
+    const body = (await request.json()) as CreateTicketInput
+    const created: TenantTicket = {
+      id: tickets.length + 100,
+      apartmentId: 1,
+      category: body.category,
+      room: body.room,
+      description: body.description,
+      masterKeyAllowed: body.masterKeyAllowed,
+      priority: 'NORMAL',
+      status: 'NEW',
+      createdAt: new Date().toISOString(),
+      closedAt: null,
+    }
+    tickets = [created as Ticket, ...tickets]
+    return HttpResponse.json(created, { status: 201 })
   }),
 ]

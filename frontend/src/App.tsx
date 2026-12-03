@@ -7,6 +7,7 @@ import { ApartmentsPage } from './features/properties/ApartmentsPage'
 import { TicketsPage } from './features/tickets/TicketsPage'
 import { AddTenant } from './features/tenants/AddTenant'
 import { Layout } from './shared/Layout'
+import { CreateTicketPage } from './features/tickets/CreateTicketPage'
 
 // En rad per sida. Sidorna ligger i sin funktions mapp (docs/projektstruktur.md).
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
         }
       >
         <Route path="/tickets" element={<TicketsPage />} />
+        <Route path="/tickets/new" element={<CreateTicketPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/properties" element={<PropertiesPage />} />
         <Route path="/properties/:propertyId" element={<ApartmentsPage />} />

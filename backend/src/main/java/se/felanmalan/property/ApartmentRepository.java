@@ -9,6 +9,8 @@ import org.springframework.data.repository.query.Param;
 public interface ApartmentRepository extends JpaRepository<Apartment, Long> {
     List<Apartment> findByPropertyIdOrderByIdDesc(Long propertyId);
 
+    List<Apartment> findByPropertyIdAndTenantIdIsNullOrderByNumber(Long propertyId);
+
     boolean existsByPropertyIdAndNumber(Long propertyId, String number);
 
     boolean existsByPropertyId(Long propertyId);
@@ -46,3 +48,4 @@ public interface ApartmentRepository extends JpaRepository<Apartment, Long> {
             """)
     Optional<ApartmentSummary> findSummaryByTenantId(@Param("tenantId") Long tenantId);
 }
+

@@ -80,6 +80,29 @@ export type TicketHistoryEntry = {
   changedAt: string
 }
 
+// Ärendet som hyresgästen ser, samma fält som TenantTicketResponse i backend.
+export type TenantTicket = {
+  id: number
+  apartmentId: number
+  category: TicketCategory
+  room: string | null
+  description: string
+  masterKeyAllowed: boolean
+  priority: TicketPriority
+  status: TicketStatus
+  createdAt: string
+  closedAt: string | null
+}
+
+// Indata för POST /api/tickets. Lägenheten och prioriteten sätts av backend.
+export type CreateTicketInput = {
+  category: TicketCategory
+  room: string
+  description: string
+  masterKeyAllowed: boolean
+}
+
+
 // En kommentar på ett ärende (story 14), samma fält som TicketComment i backend.
 export type TicketComment = {
   id: number
@@ -117,5 +140,10 @@ export const ticketApi = {
   close: (ticketId: number) =>
     apiFetch<TicketStatusResponse>(`/api/tickets/${ticketId}/close`, {
       method: 'PATCH',
+    }),
+    create: (data: CreateTicketInput) =>
+    apiFetch<TenantTicket>('/api/tickets', {
+      method: 'POST',
+      body: JSON.stringify(data),
     }),
 }

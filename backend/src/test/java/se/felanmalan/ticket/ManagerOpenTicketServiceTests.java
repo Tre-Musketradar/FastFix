@@ -8,6 +8,7 @@ import static org.mockito.Mockito.when;
 import java.time.OffsetDateTime;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import org.springframework.jdbc.core.JdbcTemplate;
 import se.felanmalan.property.ApartmentRepository;
 
 class ManagerOpenTicketServiceTests {
@@ -15,7 +16,8 @@ class ManagerOpenTicketServiceTests {
     @Test
     void returnsManagerOpenTicketsUsingRepositoryFilter() {
         TicketRepository tickets = mock(TicketRepository.class);
-        TicketService service = new TicketService(tickets, mock(ApartmentRepository.class));
+        TicketService service = new TicketService(
+                tickets, mock(ApartmentRepository.class), mock(JdbcTemplate.class));
         ManagerOpenTicketResponse item = new ManagerOpenTicketResponse(
                 5L, 1L, "Solrosen", 2L, "1001",
                 TicketCategory.PLUMBING, TicketPriority.NORMAL, TicketStatus.NEW,

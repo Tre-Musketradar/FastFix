@@ -13,6 +13,7 @@ export type CreateApartmentInput = {
   floor: number | null
 }
 
+
 export const apartmentApi = {
   list: (propertyId: number) =>
     apiFetch<Apartment[]>(`/api/properties/${propertyId}/apartments`),
