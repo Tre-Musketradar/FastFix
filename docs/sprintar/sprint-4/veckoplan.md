@@ -4,8 +4,8 @@ Sprint 4 pågick måndag 2026-11-16 till söndag 2026-11-22. Den här filen skre
 
 | Roll | Vem |
 |---|---|
-| Product Owner (PO) | *(fyll i)* |
-| Scrum Master (SM) | *(fyll i)* |
+| Product Owner (PO) | Jose Muñoz |
+| Scrum Master (SM) | Ermias Demessie |
 | Utvecklare | Alla tre |
 
 ## Klart under sprinten

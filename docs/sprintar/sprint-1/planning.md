@@ -1,26 +1,22 @@
 # Sprint planning: sprint 1
 
-<!--
-  Förberedd av Product Owner före mötet (2026-10-24). Det som står här är ett förslag:
-  gå igenom det på mötet, ändra det ni inte håller med om och fyll i det som är tomt.
--->
+<!-- Förberedd av Product Owner före mötet (2026-10-24) och kompletterad i efterhand. -->
+
+> **Ifylld i efterhand (2026-12-03).** Underlaget är PR:er, issues och commits på GitHub och teamets egna anteckningar. Det som inte går att se där står som *(fyll i)*.
+
 
 **Datum:** måndag 2026-10-26
-**Deltagare:**
+**Deltagare:** Jose Muñoz, Martin Friis, Ermias Demessie
 **Product Owner denna sprint:** Jose Muñoz
 **Scrum Master denna sprint:** Ermias Demessie
 
 ## Sprintmål
 
-> Förslag: En användare kan logga in med sin roll, och förvaltaren kan lägga till fastigheter och lägenheter som sparas i databasen.
+> En användare kan logga in med sin roll, och förvaltaren kan lägga till fastigheter och lägenheter som sparas i databasen.
 
 ## Kapacitet
 
-<!-- Är någon borta eller har mindre tid den här veckan? Fråga alla på mötet. -->
-
-- Jose:
-- Martin:
-- Ermias:
+Ingen frånvaro antecknades. Alla tre jobbade vid sidan av andra kurser, så vi räknade med deltid.
 
 ## Från förra retron
 
@@ -35,8 +31,8 @@ Korten är redo: de har acceptanskriterier och storlek (se [user stories](../../
 | #9 | U1: Inloggning med JWT | max ½ dag | Jose | Först. Ger beslut #8 i beslutsloggen. Rör inga filer, bara beslut |
 | #6 | 1 Logga in med roll | L | Jose | **Byggs tillsammans** (första storyn). Rör `SecurityConfig`, Flyway `V2` (testanvändare), routern och `main.tsx` |
 | #11 | 2 Lägga till fastighet | M | Martin | Efter #6: en fastighet behöver en förvaltare (`properties.owner_id`). Rör `properties` |
-| #12 | 3 Lägga till lägenheter | M | | Efter #11, samma del av koden. Rör `apartments` |
-| #13 | 4 Lägga till hyresgäst | M | | Reserv. Efter #6 och #12. Rör `users` och `apartments.tenant_id` |
+| #12 | 3 Lägga till lägenheter | M | – | Efter #11, samma del av koden. Rör `apartments` |
+| #13 | 4 Lägga till hyresgäst | M | Ermias | Reserv. Efter #6 och #12. Rör `users` och `apartments.tenant_id` |
 
 **Reserv om allt ovan blir klart:** #14 Skapa felanmälan (M).
 

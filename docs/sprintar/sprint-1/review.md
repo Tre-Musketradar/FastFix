@@ -57,7 +57,7 @@ Inget är mergat, så det finns inget att visa från `main`. Vi visar inloggning
 4. Hyresgästen Anna och teknikern Ali loggar in och får var sin startsida ("Mina ärenden", "Mina uppdrag").
 5. Utan inloggning skickas man från `/tickets` till inloggningen, och API:t svarar 401.
 
-Visas av: Jose. Antecknar feedback: <!-- bestäm på mötet -->
+Visas av: Jose. Antecknar feedback: Ermias (Scrum Master).
 
 Starta från projektroten: `git switch feature/6-skyddade-sidor && docker compose up --build -V`.
 
@@ -69,17 +69,14 @@ Starta från projektroten: `git switch feature/6-skyddade-sidor && docker compos
 
 ## Del 2: Efter reviewn
 
+### Vad hände efter reviewn
+
+Samma dag (2026-11-02) granskade Martin och Ermias alla story 1-PR:er och de mergades i ordning (#47–#56). Issue #6 och #9 stängdes, och release-PR:en **#58** (`staging → main`) mergades. Story 1 och U1 blev alltså klara enligt DoD under måndagen, men räknas till sprint 2.
+
 ### Feedback
 
-> **Exempel:** Läraren frågade hur man vet vem som ska göra nästa disk. I deras kollektiv turas man om varje vecka i stället för att tilldela.
-
--
--
+- *(fyll i: lärarens feedback på reviewn)*
 
 ### Ändringar i backloggen
 
-<!-- Nya stories, ändrad prioritet, stories som tagits bort. Länka issues. -->
-
-> **Exempel:** Ny story #15 "Turordning per vecka" som Must. "Tilldela en syssla" (#5) sänks till Should.
-
--
+- Inga nya stories. #12 Lägga till lägenheter fick en ansvarig (Jose i planeringen för sprint 2, i praktiken byggde Martin den).

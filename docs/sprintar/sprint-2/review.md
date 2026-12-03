@@ -14,76 +14,53 @@
   Demot ska köras på riktigt, inte med skärmdumpar. Testa det innan.
 -->
 
-**Datum:** måndag 2026-11-09 (del 1 klar senast söndag 2026-11-08 kväll)
-**Deltagare:** Jose Muñoz, Martin Friis, Ermias Demessie
+> **Ifylld i efterhand (2026-12-03).** Underlaget är PR:er, issues och commits på GitHub och teamets egna anteckningar. Det som inte går att se där står som *(fyll i)*.
+
+**Datum:** måndag 2026-11-09
+**Deltagare:** *(fyll i)*
 
 ## Del 1: Förberedelse
 
 ### Sprintmål
 
-<!-- Kopiera från planning.md. -->
+> Story 1 (inloggning med roll) är granskad och mergad, och förvaltaren kan lägga till fastigheter och lägenheter.
 
-
-
-**Uppnåddes sprintmålet?** Ja / Delvis / Nej
+**Uppnåddes sprintmålet?** Delvis. Story 1 blev klar, fastigheter och lägenheter inte.
 
 ### Blev klart
 
-> **Exempel:**
->
-> | Issue | Story | Visas av |
-> |---|---|---|
-> | #3 | Skapa ett hushåll | Sara |
-> | #4 | Lägga till en syssla | Lina |
-> | #7 | Visa lista med sysslor | Jonas |
-
 | Issue | Story | Visas av |
 |---|---|---|
-| | | |
-| | | |
+| #9 | U1: Inloggning med JWT (beslut #8, PR #47) | Jose |
+| #6 | 1 Logga in med roll (PR #48–#56, release #58 till `main`) | Jose |
+
+Story 1 och U1 granskades och mergades på måndagen 2026-11-02 och stängdes samma dag. `main` har inloggningen för alla tre rollerna.
 
 ### Blev inte klart
 
-<!-- Vad och varför? Det är inget misslyckande, men det ska förklaras. -->
-
-> **Exempel:** #9 Projektskelett blev klart, men databasen körs bara lokalt hos Amir. Vi underskattade hur lång tid Docker-uppsättningen tog.
-
 | Issue | Story | Varför inte klar | Vad händer med den? |
 |---|---|---|---|
-| | | | |
+| #11 | 2 Lägga till fastighet | Backend påbörjad (Martin, 2026-11-02), ingen PR | Fortsätter i sprint 3 |
+| #12 | 3 Lägga till lägenheter | Inte påbörjad. Bygger på #11 | Fortsätter i sprint 3 |
+| #13 | 4 Lägga till hyresgäst | Påbörjad (Ermias, 2026-11-02 och 2026-11-04), ingen PR. Grenen bygger på en gammal `staging` | Fortsätter i sprint 3, ska byggas om på `User` och `SecurityConfig` från story 1 |
+
+Efter måndagen kom inga fler commits eller PR:er under veckan.
 
 ### Demoplan
 
-<!-- I vilken ordning visar ni? Vem gör vad? Berätta det som en användares väg genom appen, inte story för story. -->
-
-> **Exempel:**
-> 1. Sara skapar hushållet "Korridor 4B".
-> 2. Lina lägger till tre sysslor.
-> 3. Jonas visar att sysslorna finns kvar efter omladdning.
-
-1.
-2.
-3.
+1. Förvaltaren, hyresgästen och teknikern loggar in från `main` och får var sin startsida.
+2. Fel lösenord ger ett tydligt felmeddelande, och utan inloggning skickas man till inloggningssidan.
 
 ### Frågor till läraren
 
-<!-- Något ni vill ha feedback på eller är osäkra på? -->
-
--
+- *(fyll i)*
 
 ## Del 2: Efter reviewn
 
 ### Feedback
 
-> **Exempel:** Läraren frågade hur man vet vem som ska göra nästa disk. I deras kollektiv turas man om varje vecka i stället för att tilldela.
-
--
--
+- *(fyll i: hölls reviewn, och vad sa läraren?)*
 
 ### Ändringar i backloggen
 
-<!-- Nya stories, ändrad prioritet, stories som tagits bort. Länka issues. -->
-
-> **Exempel:** Ny story #15 "Turordning per vecka" som Must. "Tilldela en syssla" (#5) sänks till Should.
-
--
+- Inga.

@@ -53,6 +53,20 @@ Alla Markdown-dokument i repot, med datum då de lades till. Varje nytt dokument
 | 2026-11-23 | [sprintar/sprint-5/veckoplan.md](sprintar/sprint-5/veckoplan.md) | Sprint 5, sista sprinten: mål att alla Must (MVP) blir klara plus några Should, förslag till ansvariga och ordning, veckan dag för dag och hela flödet att testa |
 | 2026-12-03 | [reflektioner/Martin.md](reflektioner/Martin.md) | Martins individuella reflektion |
 | 2026-12-03 | [reflektioner/Jose.md](reflektioner/Jose.md) | Joses individuella reflektion |
+| 2026-12-03 | [sprintar/sprint-3/planning.md](sprintar/sprint-3/planning.md) | Sprint 3 (2026-11-09): samma kort som i sprint 2 (#11–#13). Ifylld i efterhand |
+| 2026-12-03 | [sprintar/sprint-3/standup.md](sprintar/sprint-3/standup.md) | Sprint 3: hela gruppen sjuk, inga standups. Det som syns på GitHub |
+| 2026-12-03 | [sprintar/sprint-3/review.md](sprintar/sprint-3/review.md) | Review 2026-11-16: inget klart, vad som hände med #11–#13 |
+| 2026-12-03 | [sprintar/sprint-3/retro.md](sprintar/sprint-3/retro.md) | Retro 2026-11-16: en förlorad sprint, åtgärder för att kunna jobba parallellt |
+| 2026-12-03 | [sprintar/sprint-4/planning.md](sprintar/sprint-4/planning.md) | Sprint 4 (2026-11-16): sprintmål, sju kort med ansvariga, risker. Ifylld i efterhand |
+| 2026-12-03 | [sprintar/sprint-4/standup.md](sprintar/sprint-4/standup.md) | Sprint 4 dag för dag, utifrån GitHub |
+| 2026-12-03 | [sprintar/sprint-4/review.md](sprintar/sprint-4/review.md) | Review 2026-11-23: fem stories klara, #18 och #13 inte, demoplan |
+| 2026-12-03 | [sprintar/sprint-4/retro.md](sprintar/sprint-4/retro.md) | Retro 2026-11-23: tester som beror på databasen, dubbelarbete #18/#19, Teams och sms (beslut #10) |
+| 2026-12-03 | [sprintar/sprint-5/planning.md](sprintar/sprint-5/planning.md) | Sprint 5 (2026-11-23): alla Must, ordning och ansvariga. Ifylld i efterhand |
+| 2026-12-03 | [sprintar/sprint-5/standup.md](sprintar/sprint-5/standup.md) | Sprint 5 dag för dag, utifrån GitHub |
+| 2026-12-03 | [sprintar/sprint-5/review.md](sprintar/sprint-5/review.md) | Review 2026-11-30: fem Must klara, #14/#15 inte, ändringar i backloggen |
+| 2026-12-03 | [sprintar/sprint-5/retro.md](sprintar/sprint-5/retro.md) | Retro 2026-11-30: snabb granskning, #14/#15 och omfördelning |
+| 2026-12-03 | [sprintar/vecka-8/veckoplan.md](sprintar/vecka-8/veckoplan.md) | Leveransveckan i efterhand: alla Must och sex Should klara, alla PR:er, vad som är kvar |
+| 2026-12-03 | [reflektioner/Ermias.md](reflektioner/Ermias.md) | Ermias individuella reflektion (flyttad från `MALL.md`) |
 
 ## GitHub-mallar
 
@@ -121,3 +135,4 @@ Läxorna i den ordning vi fick dem, och materialet som hör till varje läxa. Al
 | 2026-11-23 | La till veckoplanerna för sprint 4 och 5 |
 | 2026-12-02 | `user-stories.md` har nu 23 stories (22 och 23 tillagda) |
 | 2026-12-03 | La till Martins och Joses reflektioner |
+| 2026-12-03 | La till sprintfilerna för sprint 3–5, veckoplanen för vecka 8 och Ermias reflektion |
