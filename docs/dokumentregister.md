@@ -51,6 +51,8 @@ Alla Markdown-dokument i repot, med datum då de lades till. Varje nytt dokument
 | 2026-11-02 | [sprintar/sprint-2/retro.md](sprintar/sprint-2/retro.md) | Retrospektiv 2026-11-09, med uppföljning av åtgärderna från sprint 1 |
 | 2026-11-23 | [sprintar/sprint-4/veckoplan.md](sprintar/sprint-4/veckoplan.md) | Sprint 4 i efterhand: fem klara stories (#11, #12, #16, #17, #19), de elva mergade PR:erna, det som pågår och förslag till retron |
 | 2026-11-23 | [sprintar/sprint-5/veckoplan.md](sprintar/sprint-5/veckoplan.md) | Sprint 5, sista sprinten: mål att alla Must (MVP) blir klara plus några Should, förslag till ansvariga och ordning, veckan dag för dag och hela flödet att testa |
+| 2026-12-03 | [reflektioner/Martin.md](reflektioner/Martin.md) | Martins individuella reflektion |
+| 2026-12-03 | [reflektioner/Jose.md](reflektioner/Jose.md) | Joses individuella reflektion |
 
 ## GitHub-mallar
 
@@ -118,3 +120,4 @@ Läxorna i den ordning vi fick dem, och materialet som hör till varje läxa. Al
 | 2026-11-21 | Beslutsloggen har nu #10 |
 | 2026-11-23 | La till veckoplanerna för sprint 4 och 5 |
 | 2026-12-02 | `user-stories.md` har nu 23 stories (22 och 23 tillagda) |
+| 2026-12-03 | La till Martins och Joses reflektioner |
