@@ -1,9 +1,8 @@
 # Sprint planning: sprint 2
 
-<!--
-  Förberett av Jose före mötet (2026-11-02). Det som står här är ett förslag:
-  gå igenom det på mötet efter retron, ändra det ni inte håller med om och fyll i det som är tomt.
--->
+<!-- Förberett av Jose före mötet (2026-11-02) och kompletterat i efterhand. -->
+
+> **Ifylld i efterhand (2026-12-03).** Underlaget är PR:er, issues och commits på GitHub och teamets egna anteckningar.
 
 **Datum:** måndag 2026-11-02
 **Deltagare:** Jose Muñoz, Martin Friis, Ermias Demessie
@@ -12,19 +11,13 @@
 
 ## Sprintmål
 
-> Förslag: Inloggningen är mergad, och förvaltaren kan lägga till fastigheter och lägenheter och koppla en hyresgäst till en lägenhet.
+> Story 1 (inloggning med roll) är granskad och mergad, och förvaltaren kan lägga till fastigheter och lägenheter.
 
 ## Kapacitet
 
-<!-- Är någon borta eller har mindre tid den här veckan? Fråga alla på mötet. -->
-
-- Jose:
-- Martin:
-- Ermias:
+Ingen frånvaro antecknades på mötet.
 
 ## Från förra retron
-
-<!-- Förslag från retro.md i sprint 1. Ändra om retron beslutar något annat. -->
 
 - Granskning först: varje dag efter standupen granskar vi öppna PR:er innan vi bygger vidare. Scrum Master påminner.
 - PR:en öppnas så fort ett litet steg är klart, inte i slutet av veckan.

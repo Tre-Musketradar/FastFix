@@ -11,66 +11,40 @@
   Skriv ärligt. Det här är bra underlag för er individuella reflektion.
 -->
 
+> **Ifylld i efterhand (2026-12-03).** Underlaget är PR:er, issues och commits på GitHub och teamets egna anteckningar.
+
 **Datum:** måndag 2026-11-09, direkt efter reviewn
 **Deltagare:** Jose Muñoz, Martin Friis, Ermias Demessie
 **Leds av:** Ermias Demessie (Scrum Master)
 
 ## Förra retrons åtgärder
 
-> **Exempel:**
->
-> | Åtgärd | Blev den av? | Hjälpte den? |
-> |---|---|---|
-> | PR:er granskas inom 24 timmar | Ja, nästan alltid | Ja, mycket färre PR:er som låg och väntade |
-
-<!-- Åtgärderna från retron i sprint 1. Uppdatera om retron bestämde något annat. -->
-
 | Åtgärd | Blev den av? | Hjälpte den? |
 |---|---|---|
-| Granskning först, varje dag efter standupen | | |
-| PR:en öppnas så fort ett litet steg är klart | | |
-| Planeringen fylls i och mergas på måndagen, fältet Sprint sätts | | |
+| Granskning först, varje dag efter standupen | Ja på måndagen: alla tio story 1-PR:er granskades och mergades samma dag | Ja, story 1 blev klar. Resten av veckan fanns inget att granska |
+| PR:en öppnas så fort ett litet steg är klart | Nej. #11 och #13 fick ingen PR under sprinten | – |
+| Planeringen fylls i och mergas på måndagen, fältet Sprint sätts | Delvis. `planning.md` förbereddes, men sprintmål och kapacitet fylldes inte i och fältet Sprint sattes inte på korten | – |
 
 ## Vad gick bra?
 
-> **Exempel:**
-> - Standupen tog aldrig mer än 10 minuter.
-> - Lina och Jonas parprogrammerade API-kopplingen och båda förstår den nu.
-
--
--
+- Granskningen av story 1 gick snabbt när vi satte av tid för den: tio PR:er på en dag, med konflikterna lösta.
+- Första releasen med riktig funktion (`staging → main`, #58).
 
 ## Vad gick mindre bra?
 
-> **Exempel:**
-> - PR:er låg ogranskade i upp till två dagar.
-> - Vi tog in för mycket. Två stories blev inte klara.
-> - Ingen visste att Amir satt fast med Docker förrän torsdag.
-
--
--
+- Efter måndagen kom nästan inget in på GitHub.
+- Ingen PR öppnades för #11 eller #13, så ingen kunde se eller hjälpa till med koden.
+- #13 byggdes på en gammal version av `staging`, utan story 1. Det blir dubbelt arbete.
+- Ingen standup loggades.
 
 ## Åtgärder till nästa sprint
 
-<!-- Högst 2–3. Konkreta, med ansvarig. "Bli bättre på att kommunicera" är inte en åtgärd. -->
-
-> **Exempel:**
->
-> | Åtgärd | Ansvarig |
-> |---|---|
-> | PR:er granskas inom 24 timmar. | Amir påminner på standupen |
-> | Den som sitter fast mer än en timme säger till i Discord. | Alla |
-> | Vi tar in en story mindre än förra sprinten. | Sara (PO) |
-
 | Åtgärd | Ansvarig |
 |---|---|
-| | |
-| | |
+| Uppdatera grenen från `staging` innan man börjar, och efter varje merge | Alla |
+| Öppna en draft-PR första dagen man jobbar på ett kort | Alla |
+| Den som inte kan jobba en dag säger det i Slack, så att PO kan planera om | Alla, PO följer upp |
 
 ## Ändringar i Definition of Done eller gruppkontrakt
 
-<!-- Om ni ändrar något: uppdatera dokumentet och skriv här vad och varför. -->
-
-> **Exempel:** Ny punkt i gruppkontraktet: "Pull requests granskas inom 24 timmar."
-
--
+- Inga.

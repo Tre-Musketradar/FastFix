@@ -4,8 +4,8 @@ Sprint 5 pågår måndag 2026-11-23 till söndag 2026-11-29. Det är **den sista
 
 | Roll | Vem |
 |---|---|
-| Product Owner (PO) | *(fyll i på planning)* |
-| Scrum Master (SM) | *(fyll i på planning)* |
+| Product Owner (PO) | Jose Muñoz |
+| Scrum Master (SM) | Ermias Demessie |
 | Utvecklare | Alla tre |
 
 ## Sprintmål
