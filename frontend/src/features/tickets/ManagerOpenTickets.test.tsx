@@ -25,8 +25,14 @@ import { authHandlers, testUsers, tokenFor } from '../auth/authHandlers'
 import { pingHandlers } from '../ping/pingHandlers'
 import type { ManagerOpenTicket } from './ticketApi'
 import { resetManagerTickets, ticketHandlers } from './ticketHandlers'
+import { tenantHandlers } from '../tenants/tenantHandlers'
 
-const server = setupServer(...authHandlers, ...pingHandlers, ...ticketHandlers)
+const server = setupServer(
+  ...authHandlers,
+  ...pingHandlers,
+  ...ticketHandlers,
+  ...tenantHandlers,
+)
 
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
 beforeEach(() => resetManagerTickets())
@@ -81,6 +87,13 @@ const tickets: ManagerOpenTicket[] = [
     createdAt: '2026-11-19T07:00:00Z',
   },
 ]
+
+const resolved: ManagerOpenTicket = {
+  ...tickets[1],
+  id: 15,
+  status: 'RESOLVED',
+  description: 'Element fixat',
+}
 
 function renderAs(role: string) {
   const user = testUsers.find((u) => u.role === role)!
@@ -138,6 +151,67 @@ describe('ManagerOpenTickets', () => {
     expect(screen.queryByText('Lampa trasig')).toBeNull()
   })
 
+  it('filtrerar på status och kategori', async () => {
+    resetManagerTickets([...tickets, resolved])
+    renderAs('MANAGER')
+    await screen.findByText('Kranen läcker')
+
+    fireEvent.change(screen.getByLabelText('Filtrera status'), {
+      target: { value: 'ASSIGNED' },
+    })
+    expect(screen.getByText('Lampa trasig')).toBeTruthy()
+    expect(screen.queryByText('Kranen läcker')).toBeNull()
+    expect(screen.queryByText('Element fixat')).toBeNull()
+
+    fireEvent.change(screen.getByLabelText('Filtrera status'), {
+      target: { value: 'all' },
+    })
+    fireEvent.change(screen.getByLabelText('Filtrera kategori'), {
+      target: { value: 'ELECTRICAL' },
+    })
+    expect(screen.getByText('Lampa trasig')).toBeTruthy()
+    expect(screen.getByText('Element fixat')).toBeTruthy()
+    expect(screen.queryByText('Kranen läcker')).toBeNull()
+  })
+
+  it('kombinerar filter och sökning i beskrivningen', async () => {
+    resetManagerTickets([...tickets, resolved])
+    renderAs('MANAGER')
+    await screen.findByText('Kranen läcker')
+
+    fireEvent.change(screen.getByLabelText('Filtrera kategori'), {
+      target: { value: 'ELECTRICAL' },
+    })
+    fireEvent.change(screen.getByLabelText('Sök ärenden'), {
+      target: { value: 'element' },
+    })
+    expect(screen.getByText('Element fixat')).toBeTruthy()
+    expect(screen.queryByText('Lampa trasig')).toBeNull()
+  })
+
+  it('visar meddelande när inget matchar och kan rensa filtren', async () => {
+    resetManagerTickets(tickets)
+    renderAs('MANAGER')
+    await screen.findByText('Kranen läcker')
+
+    fireEvent.change(screen.getByLabelText('Filtrera status'), {
+      target: { value: 'NEW' },
+    })
+    fireEvent.change(screen.getByLabelText('Filtrera kategori'), {
+      target: { value: 'ELECTRICAL' },
+    })
+    expect(screen.getByText('Inga ärenden matchar sökningen.')).toBeTruthy()
+    expect(screen.queryByRole('table')).toBeNull()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Rensa filter' }))
+    expect(screen.getByText('Kranen läcker')).toBeTruthy()
+    expect(screen.getByText('Lampa trasig')).toBeTruthy()
+    expect(screen.getByLabelText('Filtrera status')).toHaveProperty(
+      'value',
+      'all',
+    )
+  })
+
   it('visar tomt läge när det inte finns öppna ärenden', async () => {
     renderAs('MANAGER')
     expect(
@@ -157,6 +231,58 @@ describe('ManagerOpenTickets', () => {
       'textContent',
       'Kunde inte hämta öppna ärenden.',
     )
+  })
+
+  it('visar Stäng ärende bara för åtgärdade ärenden', async () => {
+    resetManagerTickets([...tickets, resolved])
+    renderAs('MANAGER')
+    await screen.findByText('Element fixat')
+
+    expect(
+      screen.getAllByRole('button', { name: /Stäng ärende/ }),
+    ).toHaveLength(1)
+    expect(
+      screen.getByRole('button', { name: 'Stäng ärende #15' }),
+    ).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Tilldela' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Byt tekniker' })).toBeTruthy()
+  })
+
+  it('stänger ett åtgärdat ärende så att det försvinner ur listan', async () => {
+    resetManagerTickets([...tickets, resolved])
+    renderAs('MANAGER')
+    await screen.findByText('3 öppna ärenden i dina fastigheter')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Stäng ärende #15' }))
+
+    expect(
+      await screen.findByText('2 öppna ärenden i dina fastigheter'),
+    ).toBeTruthy()
+    expect(screen.queryByText('Element fixat')).toBeNull()
+    expect(screen.getByRole('status')).toHaveProperty(
+      'textContent',
+      'Ärende #15 är stängt.',
+    )
+  })
+
+  it('visar ett fel om ärendet inte kunde stängas', async () => {
+    resetManagerTickets([...tickets, resolved])
+    server.use(
+      http.patch(
+        '/api/tickets/:ticketId/close',
+        () => new HttpResponse(null, { status: 409 }),
+      ),
+    )
+    renderAs('MANAGER')
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Stäng ärende #15' }),
+    )
+
+    expect(await screen.findByRole('alert')).toHaveProperty(
+      'textContent',
+      'Kunde inte stänga ärendet. Ladda om sidan och försök igen.',
+    )
+    expect(screen.getByText('Element fixat')).toBeTruthy()
   })
 
   it.each(['TENANT', 'TECHNICIAN'])(

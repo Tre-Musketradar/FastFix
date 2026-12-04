@@ -7,6 +7,8 @@ import { ApiError } from '../../shared/apiClient'
 import { useAuth } from '../auth/useAuth'
 import { propertyApi } from './propertyApi'
 import { apartmentApi, type Apartment } from './apartmentApi'
+import { ManageApartmentActions } from './ManageApartmentActions'
+import { TenantProfile } from '../tenants/TenantProfile'
 
 const schema = z.object({
   number: z
@@ -237,11 +239,25 @@ function ApartmentsContent({
                 <span className="font-semibold">
                   Lägenhet {apartment.number}
                 </span>
-                <span className="text-slate-600">
-                  {apartment.floor === null
-                    ? 'Våning ej angiven'
-                    : `Våning ${apartment.floor}`}
-                </span>
+                <div className="flex flex-col items-end gap-2">
+                  <span className="text-slate-600">
+                    {apartment.floor === null
+                      ? 'Våning ej angiven'
+                      : `Våning ${apartment.floor}`}
+                  </span>
+                  {apartment.tenantId !== null && (
+                    <TenantProfile
+                      propertyId={propertyId}
+                      apartmentId={apartment.id}
+                      apartmentNumber={apartment.number}
+                      userId={userId}
+                    />
+                  )}
+                  <ManageApartmentActions
+                    apartment={apartment}
+                    userId={userId}
+                  />
+                </div>
               </li>
             ))}
           </ul>

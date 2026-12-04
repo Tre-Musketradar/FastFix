@@ -12,6 +12,7 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 import se.felanmalan.property.Apartment;
 import se.felanmalan.property.ApartmentRepository;
@@ -26,7 +27,7 @@ class TicketServiceTests {
     void setUp() {
         tickets = mock(TicketRepository.class);
         apartments = mock(ApartmentRepository.class);
-        service = new TicketService(tickets, apartments);
+        service = new TicketService(tickets, apartments, mock(JdbcTemplate.class));
     }
 
     @Test

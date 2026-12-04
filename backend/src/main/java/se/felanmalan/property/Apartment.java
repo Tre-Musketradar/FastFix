@@ -54,4 +54,13 @@ public class Apartment {
     public Long getTenantId() {
         return tenantId;
     }
+
+    public void updateDetails(String number, Integer floor) {
+        this.number = number;
+        this.floor = floor;
+    }
+
+    public void setTenantId(Long tenantId) {
+        this.tenantId = tenantId;
+    }
 }

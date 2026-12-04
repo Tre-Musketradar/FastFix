@@ -6,6 +6,7 @@ import { z } from 'zod'
 import { useAuth } from '../auth/useAuth'
 import { ApiError } from '../../shared/apiClient'
 import { propertyApi, type Property } from './propertyApi'
+import { ManagePropertyActions } from './ManagePropertyActions'
 
 const schema = z.object({
   name: z
@@ -181,6 +182,7 @@ function PropertiesContent({ userId }: { userId: number }) {
                   {property.name}
                 </Link>
                 <p className="text-sm text-slate-600">{property.address}</p>
+                <ManagePropertyActions property={property} userId={userId} />
               </li>
             ))}
           </ul>

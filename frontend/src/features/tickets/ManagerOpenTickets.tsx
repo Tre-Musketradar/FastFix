@@ -1,9 +1,18 @@
 import { useQuery } from '@tanstack/react-query'
-import { useMemo, useState } from 'react'
+import { Fragment, useMemo, useState } from 'react'
 import { StatusBadge } from '../../shared/StatusBadge'
-import type { TicketStatus } from '../../shared/types'
+import type { TicketCategory, TicketStatus } from '../../shared/types'
 import { ticketApi } from './ticketApi'
-import { categoryLabels, formatDate, priorityLabels } from './ticketLabels'
+import { AssignTechnicianForm } from './AssignTechnicianForm'
+import { CloseTicketButton } from './CloseTicketButton'
+import { TicketComments } from './TicketComments'
+import { TicketHistory } from './TicketHistory'
+import {
+  categoryLabels,
+  formatDate,
+  priorityLabels,
+  statusLabels,
+} from './ticketLabels'
 
 const summary: { status: TicketStatus; title: string }[] = [
   { status: 'NEW', title: 'Nya' },
@@ -18,6 +27,12 @@ const summary: { status: TicketStatus; title: string }[] = [
 export function ManagerOpenTickets({ userId }: { userId: number }) {
   const [search, setSearch] = useState('')
   const [propertyId, setPropertyId] = useState('all')
+  const [status, setStatus] = useState<TicketStatus | 'all'>('all')
+  const [category, setCategory] = useState<TicketCategory | 'all'>('all')
+  const [assigningId, setAssigningId] = useState<number | null>(null)
+  const [historyId, setHistoryId] = useState<number | null>(null)
+
+  const [assignmentMessage, setAssignmentMessage] = useState('')
   const tickets = useQuery({
     queryKey: ['tickets', 'open', userId],
     queryFn: ticketApi.openForManager,
@@ -42,6 +57,8 @@ export function ManagerOpenTickets({ userId }: { userId: number }) {
       if (propertyId !== 'all' && ticket.propertyId !== Number(propertyId)) {
         return false
       }
+      if (status !== 'all' && ticket.status !== status) return false
+      if (category !== 'all' && ticket.category !== category) return false
       if (!searchTerm) return true
       return [
         ticket.propertyName,
@@ -51,7 +68,14 @@ export function ManagerOpenTickets({ userId }: { userId: number }) {
         ticket.assignedTechnicianName ?? '',
       ].some((value) => value.toLocaleLowerCase('sv').includes(searchTerm))
     })
-  }, [allTickets, propertyId, search])
+  }, [allTickets, propertyId, status, category, search])
+
+  const resetFilters = () => {
+    setSearch('')
+    setPropertyId('all')
+    setStatus('all')
+    setCategory('all')
+  }
 
   if (tickets.isPending) {
     return <p className="text-slate-600">Laddar öppna ärenden…</p>
@@ -69,6 +93,11 @@ export function ManagerOpenTickets({ userId }: { userId: number }) {
       <p className="text-sm text-slate-600">
         {allTickets.length} öppna ärenden i dina fastigheter
       </p>
+      {assignmentMessage && (
+        <p role="status" className="rounded-lg bg-green-50 p-3 text-green-800">
+          {assignmentMessage}
+        </p>
+      )}
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {summary.map(({ status, title }) => (
@@ -95,8 +124,8 @@ export function ManagerOpenTickets({ userId }: { userId: number }) {
         </p>
       ) : (
         <>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <div className="flex-1">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="flex-1 sm:min-w-56">
               <label htmlFor="manager-ticket-search" className="sr-only">
                 Sök ärenden
               </label>
@@ -127,12 +156,61 @@ export function ManagerOpenTickets({ userId }: { userId: number }) {
                 ))}
               </select>
             </div>
+            <div>
+              <label htmlFor="manager-status-filter" className="sr-only">
+                Filtrera status
+              </label>
+              <select
+                id="manager-status-filter"
+                value={status}
+                onChange={(event) =>
+                  setStatus(event.target.value as TicketStatus | 'all')
+                }
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 sm:w-44"
+              >
+                <option value="all">Alla statusar</option>
+                {summary.map((item) => (
+                  <option key={item.status} value={item.status}>
+                    {statusLabels[item.status]}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="manager-category-filter" className="sr-only">
+                Filtrera kategori
+              </label>
+              <select
+                id="manager-category-filter"
+                value={category}
+                onChange={(event) =>
+                  setCategory(event.target.value as TicketCategory | 'all')
+                }
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 sm:w-44"
+              >
+                <option value="all">Alla kategorier</option>
+                {(Object.keys(categoryLabels) as TicketCategory[]).map(
+                  (value) => (
+                    <option key={value} value={value}>
+                      {categoryLabels[value]}
+                    </option>
+                  ),
+                )}
+              </select>
+            </div>
           </div>
 
           {visibleTickets.length === 0 ? (
-            <p className="rounded-xl bg-white p-6 text-slate-600 shadow-sm">
-              Inga ärenden matchar sökningen.
-            </p>
+            <div className="flex flex-col items-start gap-3 rounded-xl bg-white p-6 shadow-sm">
+              <p className="text-slate-600">Inga ärenden matchar sökningen.</p>
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="text-sm font-semibold text-blue-700 hover:underline"
+              >
+                Rensa filter
+              </button>
+            </div>
           ) : (
             <div className="overflow-x-auto rounded-xl bg-white shadow-sm">
               <table className="w-full min-w-[760px] text-left text-sm">
@@ -159,37 +237,112 @@ export function ManagerOpenTickets({ userId }: { userId: number }) {
                     <th scope="col" className="px-4 py-3">
                       Tilldelad tekniker
                     </th>
+                    <th scope="col" className="px-4 py-3">
+                      Åtgärd
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
                   {visibleTickets.map((ticket) => (
-                    <tr
-                      key={ticket.id}
-                      className={ticket.status === 'NEW' ? 'bg-blue-50' : ''}
-                    >
-                      <td className="px-4 py-3 font-semibold">
-                        {ticket.propertyName}
-                      </td>
-                      <td className="px-4 py-3">{ticket.apartmentNumber}</td>
-                      <td className="px-4 py-3">
-                        {categoryLabels[ticket.category]}
-                      </td>
-                      <td className="max-w-56 px-4 py-3">
-                        <p className="line-clamp-2">{ticket.description}</p>
-                        <p className="mt-1 text-xs text-slate-500">
-                          #{ticket.id} · {formatDate(ticket.createdAt)}
-                        </p>
-                      </td>
-                      <td className="px-4 py-3">
-                        {priorityLabels[ticket.priority]}
-                      </td>
-                      <td className="px-4 py-3">
-                        <StatusBadge status={ticket.status} />
-                      </td>
-                      <td className="px-4 py-3">
-                        {ticket.assignedTechnicianName ?? 'Ej tilldelad'}
-                      </td>
-                    </tr>
+                    <Fragment key={ticket.id}>
+                      <tr
+                        className={ticket.status === 'NEW' ? 'bg-blue-50' : ''}
+                      >
+                        <td className="px-4 py-3 font-semibold">
+                          {ticket.propertyName}
+                        </td>
+                        <td className="px-4 py-3">{ticket.apartmentNumber}</td>
+                        <td className="px-4 py-3">
+                          {categoryLabels[ticket.category]}
+                        </td>
+                        <td className="max-w-56 px-4 py-3">
+                          <p className="line-clamp-2">{ticket.description}</p>
+                          <p className="mt-1 text-xs text-slate-500">
+                            #{ticket.id} · {formatDate(ticket.createdAt)}
+                          </p>
+                        </td>
+                        <td className="px-4 py-3">
+                          {priorityLabels[ticket.priority]}
+                        </td>
+                        <td className="px-4 py-3">
+                          <StatusBadge status={ticket.status} />
+                        </td>
+                        <td className="px-4 py-3">
+                          {ticket.assignedTechnicianName ?? 'Ej tilldelad'}
+                        </td>
+                        <td className="px-4 py-3">
+                          <div className="flex flex-col items-start gap-2">
+                            <button
+                              type="button"
+                              aria-expanded={historyId === ticket.id}
+                              onClick={() =>
+                                setHistoryId(
+                                  historyId === ticket.id ? null : ticket.id,
+                                )
+                              }
+                              className="text-sm font-semibold text-blue-700 hover:underline"
+                            >
+                              {historyId === ticket.id
+                                ? 'Dölj historik och kommentarer'
+                                : `Visa historik och kommentarer för ärende #${ticket.id}`}
+                            </button>
+                            {ticket.status === 'RESOLVED' ? (
+                              <CloseTicketButton
+                                ticketId={ticket.id}
+                                onClosed={() => {
+                                  setAssigningId(null)
+                                  setAssignmentMessage(
+                                    `Ärende #${ticket.id} är stängt.`,
+                                  )
+                                }}
+                              />
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setAssigningId(
+                                    assigningId === ticket.id
+                                      ? null
+                                      : ticket.id,
+                                  )
+                                  setAssignmentMessage('')
+                                }}
+                                className="rounded-lg border border-blue-700 px-3 py-2 font-semibold text-blue-800 hover:bg-blue-50"
+                              >
+                                {ticket.assignedTo
+                                  ? 'Byt tekniker'
+                                  : 'Tilldela'}
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                      {historyId === ticket.id && (
+                        <tr>
+                          <td colSpan={8} className="bg-slate-50 px-5 py-4">
+                            <TicketHistory ticketId={ticket.id} />
+                            <TicketComments ticketId={ticket.id} />
+                          </td>
+                        </tr>
+                      )}
+                      {assigningId === ticket.id && (
+                        <tr>
+                          <td colSpan={8} className="px-4 py-3">
+                            <AssignTechnicianForm
+                              ticket={ticket}
+                              managerId={userId}
+                              onCancel={() => setAssigningId(null)}
+                              onAssigned={() => {
+                                setAssigningId(null)
+                                setAssignmentMessage(
+                                  'Teknikern har tilldelats ärendet.',
+                                )
+                              }}
+                            />
+                          </td>
+                        </tr>
+                      )}
+                    </Fragment>
                   ))}
                 </tbody>
               </table>

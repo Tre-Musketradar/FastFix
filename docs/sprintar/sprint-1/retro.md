@@ -17,35 +17,16 @@
 
 ## Förra retrons åtgärder
 
-> **Exempel:**
->
-> | Åtgärd | Blev den av? | Hjälpte den? |
-> |---|---|---|
-> | PR:er granskas inom 24 timmar | Ja, nästan alltid | Ja, mycket färre PR:er som låg och väntade |
-
 Första sprinten, ingen tidigare retro.
 
-<!--
-  Punkterna nedan är FÖRSLAG från Jose, som underlag för Scrum Master.
-  Stryk det ni inte håller med om och lägg till era egna punkter på mötet.
--->
 
 ## Vad gick bra?
-
-> **Exempel:**
-> - Standupen tog aldrig mer än 10 minuter.
-> - Lina och Jonas parprogrammerade API-kopplingen och båda förstår den nu.
 
 - Story 1 delades upp i sju små PR:er enligt lärarens råd, var och en med egna tester. CI är grönt på alla.
 - Besluten (JWT, mappar efter funktion) skrevs in i beslutsloggen innan koden byggdes, så alla kan följa mönstret.
 - Testdatan och instruktionsboken gör att alla kan starta projektet och logga in på samma sätt.
 
 ## Vad gick mindre bra?
-
-> **Exempel:**
-> - PR:er låg ogranskade i upp till två dagar.
-> - Vi tog in för mycket. Två stories blev inte klara.
-> - Ingen visste att Amir satt fast med Docker förrän torsdag.
 
 - Ingen PR blev granskad under sprinten. Tio PR:er väntar, så inget kort blev klart enligt DoD.
 - PR:erna öppnades i slutet av veckan, så det fanns ingen tid kvar att granska.
@@ -57,14 +38,6 @@ Första sprinten, ingen tidigare retro.
 
 <!-- Högst 2–3. Konkreta, med ansvarig. "Bli bättre på att kommunicera" är inte en åtgärd. -->
 
-> **Exempel:**
->
-> | Åtgärd | Ansvarig |
-> |---|---|
-> | PR:er granskas inom 24 timmar. | Amir påminner på standupen |
-> | Den som sitter fast mer än en timme säger till i Discord. | Alla |
-> | Vi tar in en story mindre än förra sprinten. | Sara (PO) |
-
 | Åtgärd | Ansvarig |
 |---|---|
 | Granskning först: varje dag efter standupen granskar vi öppna PR:er innan vi bygger vidare (enligt gruppkontraktet, före kl. 12) | Scrum Master påminner på standupen |
@@ -75,6 +48,4 @@ Första sprinten, ingen tidigare retro.
 
 <!-- Om ni ändrar något: uppdatera dokumentet och skriv här vad och varför. -->
 
-> **Exempel:** Ny punkt i gruppkontraktet: "Pull requests granskas inom 24 timmar."
-
--
+- Inga ändringar. Gruppkontraktet hade redan regeln att granska före kl. 12; åtgärden ovan handlar om att faktiskt följa den.

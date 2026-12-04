@@ -2,13 +2,15 @@
 import { http, HttpResponse } from 'msw'
 import { testUsers, tokenFor } from '../auth/authHandlers'
 import type { Property } from './propertyApi'
+import { hasTestApartments } from './apartmentHandlers'
 
 let properties: Property[] = []
 let nextId = 1
 
 /** Töm listan mellan testerna. */
 export function resetProperties(start: Property[] = []) {
-  properties = [...start]
+  // Kopior, så att en ändring i ett test inte ändrar testets data.
+  properties = start.map((property) => ({ ...property }))
   nextId = properties.length + 1
 }
 
@@ -41,6 +43,50 @@ export const propertyHandlers = [
     const created = { id: nextId++, name, address, ownerId: manager.id }
     properties.push(created)
     return HttpResponse.json(created, { status: 201 })
+  }),
+
+  http.put('/api/properties/:propertyId', async ({ request, params }) => {
+    const manager = managerFrom(request)
+    if (!manager) return new HttpResponse(null, { status: 403 })
+    const property = properties.find(
+      (p) => p.id === Number(params.propertyId) && p.ownerId === manager.id,
+    )
+    if (!property) return new HttpResponse(null, { status: 404 })
+    const { name, address } = (await request.json()) as {
+      name: string
+      address: string
+    }
+    if (
+      !name?.trim() ||
+      !address?.trim() ||
+      name.trim().length > 100 ||
+      address.trim().length > 255
+    ) {
+      return new HttpResponse(null, { status: 400 })
+    }
+    property.name = name.trim()
+    property.address = address.trim()
+    return HttpResponse.json(property)
+  }),
+  http.delete('/api/properties/:propertyId', ({ request, params }) => {
+    const manager = managerFrom(request)
+    if (!manager) return new HttpResponse(null, { status: 403 })
+    const propertyId = Number(params.propertyId)
+    const index = properties.findIndex(
+      (p) => p.id === propertyId && p.ownerId === manager.id,
+    )
+    if (index === -1) return new HttpResponse(null, { status: 404 })
+    if (hasTestApartments(propertyId)) {
+      return HttpResponse.json(
+        {
+          message:
+            'Ta först bort fastighetens lägenheter innan du tar bort fastigheten.',
+        },
+        { status: 409 },
+      )
+    }
+    properties.splice(index, 1)
+    return new HttpResponse(null, { status: 204 })
   }),
 ]
 
