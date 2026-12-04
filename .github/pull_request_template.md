@@ -2,7 +2,7 @@
 
 <!-- Kort beskrivning av ändringen. -->
 
-Closes #<!-- issuenummer, t.ex. Closes #4. Då stängs issuen och kortet flyttas till Klart när PR:en mergas. -->
+Closes #<!-- issuenummer, t.ex. Closes #4. Issuen stängs automatiskt när ändringen når main (releasen). Efter mergen i staging: stäng den för hand. -->
 
 ## Hur testar man den?
 
@@ -31,7 +31,7 @@ Closes #<!-- issuenummer, t.ex. Closes #4. Då stängs issuen och kortet flyttas
 - [ ] 4. Applikationen startar och körs utan fel (`docker compose up --build`)
 - [ ] 5. Inga `console.log`, utkommenterad kod eller TODO kvar i ändringen
 - [ ] 6. README eller `docs/` är uppdaterad om ändringen påverkar hur man startar eller använder projektet
-- [ ] 7. Kortet på boarden flyttas till "Klart" efter mergen (sker automatiskt med `Closes #`)
+- [ ] 7. Kortet på boarden flyttas till "Klart" efter mergen (stäng issuen för hand efter mergen i `staging`; `Closes #` stänger den vid releasen till `main`)
 
 ## Till granskaren
 
