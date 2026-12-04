@@ -52,7 +52,7 @@ feature/<namn>  ──PR──▶  staging  ──PR──▶  main
 ```
 
 - **`main`** är den stabila versionen, den vi visar och lämnar in.
-- **`staging`** är där allt samlas och testas först. Det är standardgrenen.
+- **`staging`** är där allt samlas och testas först. Den var standardgren fram till leveransen; sedan 2026-12-04 är `main` standardgren.
 - **Arbetsgrenar** (`feature/...`, `fix/...`, `docs/...`) skapar du från `staging` för varje kort du jobbar med.
 
 Steg för steg:
@@ -60,7 +60,7 @@ Steg för steg:
 1. Ta ett kort på boarden, sätt dig som ansvarig och flytta det till "Pågår".
 2. Skapa en gren från `staging`, till exempel `feature/6-logga-in`.
 3. Jobba och committa. Skriv commit-meddelanden på engelska.
-4. Öppna en pull request (PR) mot `staging`. Fyll i mallen och skriv `Closes #6`, så stängs kortet automatiskt när PR:en mergas.
+4. Öppna en pull request (PR) mot `staging` (välj base `staging`, GitHub föreslår `main`). Fyll i mallen och skriv `Closes #6`. Issuen stängs automatiskt först när releasen till `main` mergas, så stäng den för hand efter mergen i `staging`.
 5. En annan person granskar och godkänner med **Review changes → Approve**. En vanlig kommentar räknas inte.
 6. CI (GitHub Actions) kör automatiskt lint, typkontroll, tester och bygge. Allt måste vara grönt.
 7. PR:en mergas och kortet flyttas till Klart.
@@ -171,3 +171,4 @@ Följ "Kom igång" i [README](../README.md). Efter några kommandon körs appen 
 | 2026-10-20 | Första versionen |
 | 2026-10-26 | Gjord om till en sammanfattning av projektet. Inga fler nya medlemmar (utvecklingsfasen har börjat), så delarna för nya i gruppen är borttagna. "Var står vi nu?" uppdaterad |
 | 2026-11-21 | Samarbete: möten i Teams och sms när man inte kommer åt datorn (beslut #10) |
+| 2026-12-04 | `main` är standardgren. PR:er mot `staging` stänger inte längre issues automatiskt |
